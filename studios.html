@@ -54,12 +54,22 @@
         .nav-backdrop { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(26, 28, 30, 0.15); z-index: 1001; opacity: 0; pointer-events: none; transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
         .nav-backdrop.active { opacity: 1; pointer-events: auto; }
 
+        /* ── Studios Subnav ── */
+        .studios-subnav { display: flex; justify-content: center; gap: 2rem; padding: 12px 2rem; border-bottom: 1px solid rgba(212, 196, 176, 0.25); background: var(--bg); }
+        .studios-subnav a { font-family: 'Inter', sans-serif; font-size: 0.65rem; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-mid); text-decoration: none; transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1); padding: 2px 0; }
+        .studios-subnav a:hover { color: var(--text); }
+        .studios-subnav a.active { color: var(--text); border-bottom: 1px solid var(--text); }
+
         /* ── Utility ── */
         main { margin-top: 72px; }
         .container { max-width: 1200px; margin: 0 auto; }
         .eyebrow { font-family: 'Inter', sans-serif; font-size: 0.75rem; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-mid); margin-bottom: 1.25rem; }
         .line-accent { width: 48px; height: 2px; background: var(--text); margin-bottom: 1.5rem; }
         .divider-center { width: 48px; height: 2px; background: var(--text); margin: 2rem auto; }
+        .section-link { display: inline-flex; align-items: center; gap: 0.4rem; font-family: 'Inter', sans-serif; font-size: 0.72rem; font-weight: 500; color: var(--text); text-decoration: none; letter-spacing: 1px; text-transform: uppercase; border-bottom: 1px solid var(--text); padding-bottom: 2px; margin-top: 2.5rem; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .section-link:hover { color: var(--accent); border-color: var(--accent); }
+        .section-link-light { color: var(--text-on-dark); border-color: var(--accent); }
+        .section-link-light:hover { color: var(--accent); }
 
         /* ── SECTION 01: Hero ── */
         .studio-hero { min-height: 90vh; display: flex; align-items: center; justify-content: center; padding: 140px 2rem 100px; text-align: center; position: relative; }
@@ -77,13 +87,26 @@
         .btn-outline { display: inline-block; font-family: 'Inter', sans-serif; font-size: 0.68rem; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text); text-decoration: none; padding: 14px 32px; border: 1px solid var(--text); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
         .btn-outline:hover { background: var(--text); color: var(--bg); }
 
+        /* ── Selected Work Preview ── */
+        .work-preview { padding: 100px 2rem 80px; }
+        .work-preview-header { text-align: center; margin-bottom: 3rem; }
+        .work-preview-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; max-width: 1200px; margin: 0 auto; }
+        .work-card { position: relative; overflow: hidden; }
+        .work-card-image { aspect-ratio: 4 / 3; background: linear-gradient(135deg, var(--bg-card), var(--accent)); display: flex; align-items: center; justify-content: center; transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+        .work-card:hover .work-card-image { transform: scale(1.02); }
+        .work-card-label { font-family: 'Inter', sans-serif; font-size: 0.72rem; font-weight: 400; letter-spacing: 2.5px; text-transform: uppercase; color: var(--text-mid); }
+        .work-card-info { padding: 1.25rem 0.25rem; }
+        .work-card-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.2rem; font-weight: 400; color: var(--text); margin-bottom: 0.25rem; }
+        .work-card-category { font-family: 'Inter', sans-serif; font-size: 0.68rem; font-weight: 300; letter-spacing: 0.5px; color: var(--text-mid); }
+        .work-preview-footer { text-align: center; margin-top: 3rem; }
+
         /* ── SECTION 02: Vision ── */
         .section { padding: 100px 2rem; }
         .section.alt { background: var(--bg-card); }
         .section-inner { max-width: 720px; margin: 0 auto; }
         .section h2 { font-size: clamp(1.6rem, 3.5vw, 2.6rem); font-weight: 400; margin-bottom: 1.5rem; }
         .section p { font-size: 1rem; line-height: 1.7; color: var(--text-mid); font-weight: 300; margin-bottom: 1.5rem; }
-        .section p:last-child { margin-bottom: 0; }
+        .section p:last-of-type { margin-bottom: 0; }
         .vision-pillars { display: flex; gap: 2rem; justify-content: center; margin-top: 3rem; flex-wrap: wrap; }
         .vision-pillar { text-align: center; }
         .vision-pillar .pillar-word { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.1rem; font-weight: 400; font-style: italic; color: var(--text); }
@@ -123,20 +146,45 @@
         .engagement-card h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.35rem; font-weight: 400; margin-bottom: 0.75rem; color: var(--text); }
         .engagement-card p { font-size: 0.92rem; line-height: 1.6; color: var(--text-mid); font-weight: 300; margin-bottom: 0; }
 
+        /* ── Creative Journey / Process ── */
+        .journey-section { padding: 120px 2rem; text-align: center; }
+        .journey-steps { display: flex; flex-direction: column; gap: 0; margin-top: 3rem; max-width: 900px; margin-left: auto; margin-right: auto; }
+        .journey-step { display: flex; align-items: flex-start; gap: 2rem; text-align: left; padding: 2rem 0; position: relative; }
+        .journey-step:not(:last-child) { border-bottom: 1px solid rgba(212, 196, 176, 0.4); }
+        .journey-step-num { font-family: 'Inter', sans-serif; font-size: 0.65rem; font-weight: 500; letter-spacing: 2px; color: var(--accent); min-width: 32px; padding-top: 0.35rem; }
+        .journey-step-content { flex: 1; }
+        .journey-step h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.35rem; font-weight: 400; color: var(--text); margin-bottom: 0.5rem; }
+        .journey-step p { font-size: 0.92rem; line-height: 1.6; color: var(--text-mid); font-weight: 300; }
+
         /* ── SECTION 07: Originals ── */
-        .originals-section { background: var(--bg-dark); color: var(--text-on-dark); padding: 120px 2rem; text-align: center; }
-        .originals-section .eyebrow { color: var(--accent); }
+        .originals-section { background: var(--bg-dark); color: var(--text-on-dark); padding: 120px 2rem; }
+        .originals-section .eyebrow { color: var(--accent); text-align: center; }
         .originals-section .line-accent { background: var(--accent); margin-left: auto; margin-right: auto; }
-        .originals-section h2 { color: var(--text-on-dark); font-size: clamp(1.8rem, 4vw, 2.8rem); margin-bottom: 1.5rem; }
-        .originals-section p { color: var(--text-mid-on-dark); max-width: 600px; margin: 0 auto 1.5rem; }
-        .originals-tagline { font-family: 'Inter', sans-serif; font-size: 0.72rem; font-weight: 400; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-top: 2rem; }
+        .originals-section h2 { color: var(--text-on-dark); font-size: clamp(1.8rem, 4vw, 2.8rem); margin-bottom: 1.5rem; text-align: center; }
+        .originals-section > .section-inner > p { color: var(--text-mid-on-dark); max-width: 600px; margin: 0 auto 2.5rem; text-align: center; }
+        .originals-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; max-width: 1000px; margin: 0 auto; }
+        .originals-card { background: rgba(252, 250, 247, 0.04); border: 1px solid rgba(212, 196, 176, 0.15); padding: 0; overflow: hidden; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .originals-card:hover { border-color: rgba(212, 196, 176, 0.35); background: rgba(252, 250, 247, 0.07); }
+        .originals-card-image { aspect-ratio: 16 / 9; background: linear-gradient(135deg, rgba(212, 196, 176, 0.15), rgba(212, 196, 176, 0.05)); display: flex; align-items: center; justify-content: center; }
+        .originals-card-image span { font-family: 'Inter', sans-serif; font-size: 0.68rem; font-weight: 400; letter-spacing: 2px; text-transform: uppercase; color: var(--text-mid-on-dark); }
+        .originals-card-body { padding: 1.5rem 2rem 2rem; }
+        .originals-card h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.3rem; font-weight: 400; color: var(--text-on-dark); margin-bottom: 0.5rem; }
+        .originals-card p { font-size: 0.88rem; line-height: 1.6; color: var(--text-mid-on-dark); font-weight: 300; }
+        .originals-footer { text-align: center; margin-top: 3rem; }
 
-        /* ── SECTION 08: Creative Network ── */
+        /* ── Agency Partnerships Teaser ── */
+        .partnerships-teaser { padding: 120px 2rem; text-align: center; background: var(--bg-card); }
+        .partnerships-teaser h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 400; margin-bottom: 1.5rem; }
+        .partnerships-teaser p { font-size: 1rem; line-height: 1.7; color: var(--text-mid); font-weight: 300; max-width: 600px; margin: 0 auto 1.5rem; }
+        .partnerships-tags { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: 2rem; margin-bottom: 2.5rem; }
+        .partnerships-tag { font-family: 'Inter', sans-serif; font-size: 0.72rem; font-weight: 300; letter-spacing: 0.5px; color: var(--text); padding: 10px 20px; border: 1px solid rgba(26, 28, 30, 0.15); background: var(--bg); }
 
-        /* ── SECTION 09: Ecosystem ── */
+        /* ── Creative Network ── */
+
+        /* ── Ecosystem ── */
         .ecosystem-section { text-align: center; }
 
-        /* ── SECTION 10: CTA ── */
+        /* ── CTA ── */
         .cta-section { text-align: center; padding: 120px 2rem; }
         .cta-section .eyebrow { color: var(--text-mid); }
         .cta-section h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin-bottom: 1rem; }
@@ -176,8 +224,12 @@
         /* ── Mobile ── */
         @media (max-width: 767px) {
             body { line-height: 1.7; }
+            .studios-subnav { gap: 1rem; flex-wrap: wrap; padding: 10px 1.5rem; }
+            .studios-subnav a { font-size: 0.6rem; letter-spacing: 1px; }
             .industries-grid { grid-template-columns: 1fr; }
             .vision-pillars { flex-direction: column; align-items: center; gap: 1.5rem; }
+            .journey-step { flex-direction: column; gap: 0.5rem; }
+            .journey-step-num { min-width: auto; }
         }
 
         @media (min-width: 768px) {
@@ -186,9 +238,12 @@
             .logo-name { font-size: 1.2rem; }
             .connect-btn { font-size: 0.65rem; padding: 11px 20px; }
             .section { padding: 120px 3rem; }
+            .work-preview { padding: 120px 3rem 100px; }
+            .work-preview-grid { grid-template-columns: repeat(3, 1fr); }
             .capabilities-grid { grid-template-columns: repeat(2, 1fr); }
             .industries-grid { grid-template-columns: repeat(4, 1fr); }
             .engagement-grid { grid-template-columns: repeat(2, 1fr); }
+            .originals-grid { grid-template-columns: repeat(3, 1fr); }
         }
 
         @media (min-width: 1024px) {
@@ -198,6 +253,12 @@
             .nav-desktop .connect-btn { font-size: 0.7rem; padding: 12px 28px; }
             .header-right { display: none; }
             .hamburger-lines { width: 22px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .fade-in { opacity: 1; transform: none; transition: none; }
+            .studio-hero-content { animation: none; }
+            * { transition-duration: 0.01ms !important; }
         }
     </style>
 </head>
@@ -241,6 +302,15 @@
 
     <main>
 
+        <!-- ═══ STUDIOS SUBNAV ═══ -->
+        <nav class="studios-subnav" aria-label="Studios navigation">
+            <a href="studios.html" class="active">Overview</a>
+            <a href="studios-work.html">Selected Work</a>
+            <a href="studios-ai.html">AI Studio</a>
+            <a href="studios-partners.html">Partnerships</a>
+            <a href="studios-originals.html">Originals</a>
+        </nav>
+
         <!-- ═══ SECTION 01: HERO ═══ -->
         <section class="studio-hero" id="about">
             <div class="studio-hero-content">
@@ -254,9 +324,44 @@
                 <div class="divider-center"></div>
                 <p class="hero-sub" style="margin-top: 0;">Mora Sol Studios is an independent creative agency bringing together strategy, design, photography, cinematic storytelling and artificial intelligence to help brands inspire, engage and grow.</p>
                 <div class="hero-actions">
-                    <a href="#capabilities" class="btn-outline">Explore Our Capabilities</a>
+                    <a href="studios-work.html" class="btn-outline">Explore Our Work</a>
                     <a href="connect.html?from=studios" class="btn-primary">Start a Project</a>
                 </div>
+            </div>
+        </section>
+
+        <!-- ═══ SELECTED WORK PREVIEW ═══ -->
+        <section class="work-preview" id="work">
+            <div class="work-preview-header fade-in">
+                <div class="eyebrow">Selected Work</div>
+                <div class="divider-center"></div>
+                <h2 style="font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(1.6rem,3.5vw,2.6rem); font-weight:400;">Imagination, Realized.</h2>
+            </div>
+            <div class="work-preview-grid fade-in">
+                <div class="work-card">
+                    <div class="work-card-image"><span class="work-card-label">Film Production</span></div>
+                    <div class="work-card-info">
+                        <div class="work-card-title">Cinematic Brand Film</div>
+                        <div class="work-card-category">Film &amp; AI Production</div>
+                    </div>
+                </div>
+                <div class="work-card">
+                    <div class="work-card-image"><span class="work-card-label">Brand Identity</span></div>
+                    <div class="work-card-info">
+                        <div class="work-card-title">Visual Identity System</div>
+                        <div class="work-card-category">Branding &amp; Visual Identity</div>
+                    </div>
+                </div>
+                <div class="work-card">
+                    <div class="work-card-image"><span class="work-card-label">Photography</span></div>
+                    <div class="work-card-info">
+                        <div class="work-card-title">Architectural Storytelling</div>
+                        <div class="work-card-category">Photography &amp; Visual Arts</div>
+                    </div>
+                </div>
+            </div>
+            <div class="work-preview-footer fade-in">
+                <a href="studios-work.html" class="section-link">View Selected Work &rarr;</a>
             </div>
         </section>
 
@@ -266,7 +371,6 @@
                 <div class="eyebrow">The Vision</div>
                 <div class="line-accent"></div>
                 <h2>The Art of What's Possible</h2>
-                <p>The boundaries between creativity and technology are disappearing.</p>
                 <p>At Mora Sol Studios, we combine human artistry with the power of artificial intelligence to create experiences that were once unimaginable. From a single brand identity to a cinematic campaign, from original animated characters to immersive digital experiences, we bring ideas to life with imagination, precision and purpose.</p>
                 <p>We are not defined by a single medium, technology or creative discipline. We are defined by our ability to turn a vision into something extraordinary.</p>
                 <div class="vision-pillars">
@@ -297,49 +401,49 @@
                 <div class="eyebrow">Our Capabilities</div>
                 <div class="line-accent"></div>
                 <h2>What We Create</h2>
-                <p>Full-service creative production across every medium — from film and animation to branding, photography and digital experiences. Each engagement is led by dedicated creative leadership, backed by a network of specialized talent.</p>
+                <p>Full-service creative production across every medium — from strategy and film to branding, photography and digital experiences. Each engagement is led by dedicated creative leadership, backed by a network of specialized talent.</p>
             </div>
             <div class="container">
                 <div class="capabilities-grid fade-in">
                     <div class="capability-tile">
                         <div class="capability-num">01</div>
-                        <h3>Film &amp; AI Production</h3>
-                        <p>Cinematic brand films, commercials, AI-generated movies, digital spokespersons, product storytelling and visual effects.</p>
+                        <h3>Creative Strategy &amp; Direction</h3>
+                        <p>Campaign concepts, creative briefs, art direction, storytelling frameworks and brand positioning that give every project a clear purpose.</p>
                     </div>
                     <div class="capability-tile">
                         <div class="capability-num">02</div>
-                        <h3>Animation &amp; Entertainment</h3>
-                        <p>Character development, animated series, branded mascots, motion graphics and original entertainment concepts.</p>
+                        <h3>Film &amp; Cinematic Production</h3>
+                        <p>Commercials, brand films, corporate videos, product storytelling, documentaries and visual effects for broadcast and digital channels.</p>
                     </div>
                     <div class="capability-tile">
                         <div class="capability-num">03</div>
-                        <h3>Branding &amp; Design</h3>
-                        <p>Brand strategy, identity systems, logo design, creative direction, packaging and visual communication.</p>
+                        <h3>AI Creative Production</h3>
+                        <p>AI-generated films, digital spokespersons, virtual environments, synthetic imagery and intelligent creative workflows.</p>
                     </div>
                     <div class="capability-tile">
                         <div class="capability-num">04</div>
+                        <h3>Animation &amp; Motion Design</h3>
+                        <p>Character development, animated series, branded mascots, explainer videos, motion graphics and original entertainment concepts.</p>
+                    </div>
+                    <div class="capability-tile">
+                        <div class="capability-num">05</div>
+                        <h3>Branding &amp; Visual Identity</h3>
+                        <p>Brand strategy, identity systems, logo design, creative direction, packaging and visual communication across every touchpoint.</p>
+                    </div>
+                    <div class="capability-tile">
+                        <div class="capability-num">06</div>
                         <h3>Photography &amp; Visual Arts</h3>
                         <p>Commercial photography, executive portraits, luxury properties, lifestyle, products and editorial campaigns.</p>
                     </div>
                     <div class="capability-tile">
-                        <div class="capability-num">05</div>
-                        <h3>Digital Experiences</h3>
+                        <div class="capability-num">07</div>
+                        <h3>Digital Brand Experiences</h3>
                         <p>Premium websites, e-commerce experiences, interactive storytelling, digital campaigns and immersive brand experiences.</p>
                     </div>
                     <div class="capability-tile">
-                        <div class="capability-num">06</div>
-                        <h3>Content &amp; Campaigns</h3>
-                        <p>Social content, editorial production, advertising campaigns, magazine design and ongoing creative partnerships.</p>
-                    </div>
-                    <div class="capability-tile">
-                        <div class="capability-num">07</div>
-                        <h3>AI Creative Innovation</h3>
-                        <p>Synthetic imagery, virtual environments, digital avatars, AI-assisted production and creative experimentation.</p>
-                    </div>
-                    <div class="capability-tile">
                         <div class="capability-num">08</div>
-                        <h3>Brand Experiences</h3>
-                        <p>Product launches, experiential marketing, curated events and multimedia brand activations.</p>
+                        <h3>Content &amp; Creative Campaigns</h3>
+                        <p>Social content, editorial production, advertising campaigns, magazine design and ongoing creative partnerships.</p>
                     </div>
                 </div>
             </div>
@@ -363,6 +467,7 @@
                     <span class="ai-tag">AI-Enhanced Photography</span>
                     <span class="ai-tag">Rapid Creative Prototyping</span>
                 </div>
+                <a href="studios-ai.html" class="section-link section-link-light" style="margin-top:2.5rem;">Explore the AI Studio &rarr;</a>
             </div>
         </section>
 
@@ -442,15 +547,85 @@
             </div>
         </section>
 
+        <!-- ═══ THE CREATIVE JOURNEY ═══ -->
+        <section class="journey-section" id="process">
+            <div class="section-inner fade-in">
+                <div class="eyebrow">From Imagination to Execution</div>
+                <div class="line-accent" style="margin-left:auto;margin-right:auto;"></div>
+                <h2 style="font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(1.6rem,3.5vw,2.6rem); font-weight:400; margin-bottom:0;">The Creative Journey</h2>
+            </div>
+            <div class="journey-steps fade-in">
+                <div class="journey-step">
+                    <div class="journey-step-num">01</div>
+                    <div class="journey-step-content">
+                        <h3>Discover</h3>
+                        <p>Understand your business, audience, objectives and creative vision. Every engagement begins with listening.</p>
+                    </div>
+                </div>
+                <div class="journey-step">
+                    <div class="journey-step-num">02</div>
+                    <div class="journey-step-content">
+                        <h3>Conceptualize</h3>
+                        <p>Develop creative concepts, visual direction, scripts and storyboards that translate strategy into inspiration.</p>
+                    </div>
+                </div>
+                <div class="journey-step">
+                    <div class="journey-step-num">03</div>
+                    <div class="journey-step-content">
+                        <h3>Create</h3>
+                        <p>Combine traditional production, specialized creative talent and AI-powered technologies to bring the vision to life.</p>
+                    </div>
+                </div>
+                <div class="journey-step">
+                    <div class="journey-step-num">04</div>
+                    <div class="journey-step-content">
+                        <h3>Refine</h3>
+                        <p>Review, collaborate and refine the creative assets until every detail meets the standard your brand demands.</p>
+                    </div>
+                </div>
+                <div class="journey-step">
+                    <div class="journey-step-num">05</div>
+                    <div class="journey-step-content">
+                        <h3>Deliver</h3>
+                        <p>Produce final assets optimized for the appropriate channels and audiences, ready to make an impact.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- ═══ SECTION 07: ORIGINALS ═══ -->
         <section class="originals-section" id="originals">
             <div class="section-inner fade-in">
                 <div class="eyebrow">Beyond Client Work</div>
                 <div class="line-accent"></div>
                 <h2>Mora Sol Originals</h2>
-                <p>A creative playground for original ideas, characters, stories and experiences.</p>
-                <p>Our vision extends beyond commercial creative services. We explore the intersection of entertainment, technology and culture through original content, animated stories, editorial conversations and new forms of digital media.</p>
-                <div class="originals-tagline">Designed to inspire. Created to connect. Built to endure.</div>
+                <p>Original ideas, characters, stories and experiences at the intersection of entertainment, technology and culture.</p>
+            </div>
+            <div class="originals-grid fade-in">
+                <div class="originals-card">
+                    <div class="originals-card-image"><span>Entertainment</span></div>
+                    <div class="originals-card-body">
+                        <h3>Entertainment</h3>
+                        <p>Original animated series, characters and stories designed to inspire and connect.</p>
+                    </div>
+                </div>
+                <div class="originals-card">
+                    <div class="originals-card-image"><span>Editorial</span></div>
+                    <div class="originals-card-body">
+                        <h3>Editorial</h3>
+                        <p>Founder stories, cultural conversations and interviews that explore ideas worth sharing.</p>
+                    </div>
+                </div>
+                <div class="originals-card">
+                    <div class="originals-card-image"><span>Creative Lab</span></div>
+                    <div class="originals-card-body">
+                        <h3>Creative Lab</h3>
+                        <p>Experimental AI films, new media concepts and creative explorations that push boundaries.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="originals-footer fade-in">
+                <a href="studios-originals.html" class="section-link section-link-light">Explore Originals &rarr;</a>
             </div>
         </section>
 
@@ -460,14 +635,31 @@
                 <div class="eyebrow">Our Approach</div>
                 <div class="line-accent"></div>
                 <h2>Extraordinary Talent. One Shared Vision.</h2>
-                <p>Great creative work happens when different perspectives come together.</p>
-                <p>Mora Sol Studios brings together business strategists, creative directors, photographers, filmmakers, designers, animators and AI specialists through a collaborative creative network.</p>
-                <p>Our model combines strategic thinking with specialized creative talent, bringing the right capabilities to every engagement. From the initial idea to the final execution, we focus on delivering work that is purposeful, distinctive and memorable.</p>
+                <p>Great creative work begins with a clear vision and the ability to bring it to life.</p>
+                <p>Mora Sol Studios brings together strategic thinking, creative direction, artistic expertise and intelligent technology to deliver distinctive brand experiences.</p>
+                <p>Our multidisciplinary capabilities span design, photography, cinematography, animation, digital media and AI-powered creative production. From initial concept to final execution, every engagement is guided by a commitment to creativity, craftsmanship and purpose.</p>
             </div>
         </section>
 
+        <!-- ═══ AGENCY PARTNERSHIPS TEASER ═══ -->
+        <section class="partnerships-teaser fade-in" id="agency">
+            <div class="eyebrow">For Agencies &amp; Strategic Partners</div>
+            <div class="line-accent" style="margin-left:auto;margin-right:auto;"></div>
+            <h2>Your Brand. Our Creative Engine.</h2>
+            <p>Expand your creative capabilities without expanding your internal production team. Mora Sol Studios provides collaborative and white-label creative production for marketing agencies, consultancies, PR firms, digital agencies and strategic partners.</p>
+            <div class="partnerships-tags">
+                <span class="partnerships-tag">On-Demand Production</span>
+                <span class="partnerships-tag">White-Label Delivery</span>
+                <span class="partnerships-tag">AI Film &amp; Animation</span>
+                <span class="partnerships-tag">Scalable Capacity</span>
+                <span class="partnerships-tag">Campaign Execution</span>
+                <span class="partnerships-tag">Confidential Engagements</span>
+            </div>
+            <a href="studios-partners.html" class="btn-outline">Explore a Partnership</a>
+        </section>
+
         <!-- ═══ SECTION 09: ECOSYSTEM ═══ -->
-        <section class="section alt ecosystem-section">
+        <section class="section ecosystem-section">
             <div class="section-inner fade-in">
                 <div class="eyebrow" style="text-align:center;">The Ecosystem</div>
                 <div class="line-accent" style="margin-left:auto;margin-right:auto;"></div>
@@ -536,7 +728,6 @@
             const header = document.querySelector('header');
             if (window.scrollY > 10) { header.classList.add('scrolled'); } else { header.classList.remove('scrolled'); }
         });
-        // Smooth scroll for anchor links
         document.querySelectorAll('a[href^="#"]').forEach(a => {
             a.addEventListener('click', e => {
                 e.preventDefault();
