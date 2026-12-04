@@ -98,8 +98,8 @@
         .work-card-image .work-card-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(26,28,30,0.6) 100%); z-index: 1; }
         .work-card-label { font-family: 'Inter', sans-serif; font-size: 0.72rem; font-weight: 400; letter-spacing: 2.5px; text-transform: uppercase; color: var(--text-on-dark); position: relative; z-index: 2; text-shadow: 0 1px 3px rgba(0,0,0,0.3); }
         .work-card-info { padding: 1.25rem 0.25rem; }
-        .work-card-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.2rem; font-weight: 400; color: var(--text); margin-bottom: 0.25rem; }
-        .work-card-category { font-family: 'Inter', sans-serif; font-size: 0.68rem; font-weight: 400; letter-spacing: 0.5px; color: var(--text-mid); }
+        .work-card-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.4rem; font-weight: 400; color: var(--text); margin-bottom: 0.25rem; }
+        .work-card-category { font-family: 'Inter', sans-serif; font-size: 0.82rem; font-weight: 400; letter-spacing: 0.5px; color: var(--text-mid); }
         .work-preview-footer { text-align: center; margin-top: 3rem; }
 
         /* ── SECTION 02: Vision ── */
@@ -140,14 +140,14 @@
         .ai-tag:hover { border-color: var(--accent); background: rgba(212, 196, 176, 0.1); }
 
         /* ── SECTION 05: Industries ── */
-        .industries-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; margin-top: 3rem; background: rgba(212, 196, 176, 0.4); }
+        .industries-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 3rem; background: rgba(212, 196, 176, 0.4); }
         .industry-card { background: var(--white); padding: 0; text-align: center; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); overflow: hidden; position: relative; }
         .industry-card:hover { background: rgba(226, 219, 214, 0.25); }
         .industry-card-img { width: 100%; height: 140px; object-fit: cover; display: block; transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
         .industry-card:hover .industry-card-img { transform: scale(1.05); }
         .industry-card-body { padding: 1.5rem 1.25rem; }
         .industry-icon { width: 28px; height: 28px; margin: 0 auto 0.75rem; color: var(--text-mid); }
-        .industry-card h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.1rem; font-weight: 400; color: var(--text); }
+        .industry-card h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.3rem; font-weight: 400; color: var(--text); }
 
         /* ── SECTION 06: Engagement Models ── */
         .engagement-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; margin-top: 3rem; }
@@ -254,7 +254,7 @@
             .work-preview { padding: 120px 3rem 100px; }
             .work-preview-grid { grid-template-columns: repeat(3, 1fr); }
             .capabilities-grid { grid-template-columns: repeat(2, 1fr); }
-            .industries-grid { grid-template-columns: repeat(4, 1fr); }
+            .industries-grid { grid-template-columns: repeat(3, 1fr); }
             .engagement-grid { grid-template-columns: repeat(2, 1fr); }
             .originals-grid { grid-template-columns: repeat(3, 1fr); }
         }
@@ -353,9 +353,8 @@
             <div class="work-preview-grid fade-in">
                 <div class="work-card">
                     <div class="work-card-image">
-                        <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=800&h=600&fit=crop&q=80" alt="Film production" loading="lazy">
+                        <img src="https://images.unsplash.com/photo-1535016120720-40c646be5580?w=800&h=600&fit=crop&q=80" alt="Cinematic film production" loading="lazy">
                         <div class="work-card-overlay"></div>
-                        <span class="work-card-label">Film Production</span>
                     </div>
                     <div class="work-card-info">
                         <div class="work-card-title">Cinematic Brand Film</div>
@@ -364,9 +363,8 @@
                 </div>
                 <div class="work-card">
                     <div class="work-card-image">
-                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=800&h=600&fit=crop&q=80" alt="Brand identity design" loading="lazy">
+                        <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&h=600&fit=crop&q=80" alt="Visual identity design" loading="lazy">
                         <div class="work-card-overlay"></div>
-                        <span class="work-card-label">Brand Identity</span>
                     </div>
                     <div class="work-card-info">
                         <div class="work-card-title">Visual Identity System</div>
@@ -375,9 +373,8 @@
                 </div>
                 <div class="work-card">
                     <div class="work-card-image">
-                        <img src="https://images.unsplash.com/photo-1448630360428-65456885c650?w=800&h=600&fit=crop&q=80" alt="Architectural photography" loading="lazy">
+                        <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=800&h=600&fit=crop&q=80" alt="Architectural photography" loading="lazy">
                         <div class="work-card-overlay"></div>
-                        <span class="work-card-label">Photography</span>
                     </div>
                     <div class="work-card-info">
                         <div class="work-card-title">Architectural Storytelling</div>
@@ -501,6 +498,7 @@
             </div>
             <div class="container">
                 <div class="industries-grid fade-in">
+                    <!-- Row 1 -->
                     <div class="industry-card">
                         <img class="industry-card-img" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=400&h=280&fit=crop&q=80" alt="Luxury real estate" loading="lazy">
                         <div class="industry-card-body">
@@ -514,17 +512,31 @@
                         </div>
                     </div>
                     <div class="industry-card">
-                        <img class="industry-card-img" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&h=280&fit=crop&q=80" alt="Luxury lifestyle" loading="lazy">
+                        <img class="industry-card-img" src="https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?w=400&h=280&fit=crop&q=80" alt="Yachting and aviation" loading="lazy">
+                        <div class="industry-card-body">
+                            <h3>Yachting &amp; Aviation</h3>
+                        </div>
+                    </div>
+                    <!-- Row 2 -->
+                    <div class="industry-card">
+                        <img class="industry-card-img" src="https://images.unsplash.com/photo-1600003014755-ba31aa59c4b6?w=400&h=280&fit=crop&q=80" alt="Luxury products" loading="lazy">
                         <div class="industry-card-body">
                             <h3>Luxury &amp; Lifestyle</h3>
                         </div>
                     </div>
                     <div class="industry-card">
-                        <img class="industry-card-img" src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=400&h=280&fit=crop&q=80" alt="Technology" loading="lazy">
+                        <img class="industry-card-img" src="https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?w=400&h=280&fit=crop&q=80" alt="Equestrian" loading="lazy">
+                        <div class="industry-card-body">
+                            <h3>Sports &amp; Equestrian</h3>
+                        </div>
+                    </div>
+                    <div class="industry-card">
+                        <img class="industry-card-img" src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=400&h=280&fit=crop&q=80" alt="Technology innovation" loading="lazy">
                         <div class="industry-card-body">
                             <h3>Technology</h3>
                         </div>
                     </div>
+                    <!-- Row 3 -->
                     <div class="industry-card">
                         <img class="industry-card-img" src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=400&h=280&fit=crop&q=80" alt="Finance" loading="lazy">
                         <div class="industry-card-body">
@@ -532,27 +544,15 @@
                         </div>
                     </div>
                     <div class="industry-card">
-                        <img class="industry-card-img" src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=400&h=280&fit=crop&q=80" alt="Healthcare" loading="lazy">
+                        <img class="industry-card-img" src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=400&h=280&fit=crop&q=80" alt="Medical technology" loading="lazy">
                         <div class="industry-card-body">
                             <h3>Healthcare &amp; Life Sciences</h3>
                         </div>
                     </div>
                     <div class="industry-card">
-                        <img class="industry-card-img" src="https://images.unsplash.com/photo-1565043666747-69f6646db940?w=400&h=280&fit=crop&q=80" alt="Manufacturing" loading="lazy">
+                        <img class="industry-card-img" src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=400&h=280&fit=crop&q=80" alt="Advanced manufacturing" loading="lazy">
                         <div class="industry-card-body">
                             <h3>Manufacturing</h3>
-                        </div>
-                    </div>
-                    <div class="industry-card">
-                        <img class="industry-card-img" src="https://images.unsplash.com/photo-1534854638093-bada1813ca19?w=400&h=280&fit=crop&q=80" alt="Equestrian" loading="lazy">
-                        <div class="industry-card-body">
-                            <h3>Sports &amp; Equestrian</h3>
-                        </div>
-                    </div>
-                    <div class="industry-card">
-                        <img class="industry-card-img" src="https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?w=400&h=280&fit=crop&q=80" alt="Yachting" loading="lazy">
-                        <div class="industry-card-body">
-                            <h3>Yachting &amp; Aviation</h3>
                         </div>
                     </div>
                 </div>
