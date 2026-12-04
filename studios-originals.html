@@ -65,8 +65,13 @@
         .section p { font-size: 1rem; line-height: 1.7; color: var(--text-mid); font-weight: 300; margin-bottom: 1.5rem; }
 
         /* ── Hero ── */
-        .pillar-hero { min-height: 60vh; display: flex; align-items: center; justify-content: center; padding: 120px 2rem 80px; text-align: center; }
-        .pillar-hero-content { max-width: 700px; animation: heroFade 1.2s ease 0.3s backwards; }
+        .pillar-hero { min-height: 60vh; display: flex; align-items: center; justify-content: center; padding: 120px 2rem 80px; text-align: center; position: relative; background: url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=1920&h=1080&fit=crop&q=80') center/cover no-repeat; }
+        .pillar-hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(26,28,30,0.6) 0%, rgba(26,28,30,0.75) 100%); z-index: 1; }
+        .pillar-hero-content { max-width: 700px; animation: heroFade 1.2s ease 0.3s backwards; position: relative; z-index: 2; }
+        .pillar-hero .lockup-parent { color: rgba(252,250,247,0.7); }
+        .pillar-hero .lockup-entity { color: var(--text-on-dark); }
+        .pillar-hero .hero-headline { color: var(--text-on-dark); }
+        .pillar-hero .hero-sub { color: var(--text-mid-on-dark); }
         .pillar-lockup { margin-bottom: 2rem; }
         .pillar-lockup .lockup-parent { font-family: 'Inter', sans-serif; font-size: 0.62rem; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: var(--text-mid); margin-bottom: 8px; }
         .pillar-lockup .lockup-entity { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(2.8rem, 7vw, 5rem); font-weight: 300; letter-spacing: clamp(6px, 1.5vw, 14px); color: var(--text); line-height: 1.15; }
@@ -76,11 +81,12 @@
         /* ── Category cards ── */
         .category-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; max-width: 1000px; margin: 3rem auto 0; }
         .category-card { overflow: hidden; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
-        .category-card-image { aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+        .category-card-image { aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); overflow: hidden; position: relative; }
         .category-card-image.light { background: linear-gradient(135deg, var(--bg-card), var(--accent)); }
         .category-card-image.dark { background: linear-gradient(135deg, rgba(212, 196, 176, 0.15), rgba(212, 196, 176, 0.05)); }
-        .category-card:hover .category-card-image { transform: scale(1.02); }
-        .category-card-image span { font-family: 'Inter', sans-serif; font-size: 0.72rem; font-weight: 400; letter-spacing: 2.5px; text-transform: uppercase; }
+        .category-card-image img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        .category-card:hover .category-card-image img { transform: scale(1.06); }
+        .category-card-image span { font-family: 'Inter', sans-serif; font-size: 0.72rem; font-weight: 400; letter-spacing: 2.5px; text-transform: uppercase; position: relative; z-index: 2; }
         .category-card-image.light span { color: var(--text-mid); }
         .category-card-image.dark span { color: var(--text-mid-on-dark); }
         .category-card-body { padding: 1.5rem 0.25rem; }
@@ -98,6 +104,11 @@
         .dark-section .category-card-body { padding: 1.5rem; }
         .dark-section .category-card-title { color: var(--text-on-dark); }
         .dark-section .category-card-desc { color: var(--text-mid-on-dark); }
+
+        /* ── Cinematic Break ── */
+        .cinematic-break { position: relative; height: 40vh; min-height: 280px; overflow: hidden; }
+        .cinematic-break img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .cinematic-break::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(26,28,30,0.3) 0%, rgba(26,28,30,0.5) 100%); }
 
         /* ── Coming Soon ── */
         .coming-soon { text-align: center; padding: 100px 2rem; }
@@ -220,9 +231,11 @@
                 <h2>Characters, Stories &amp; Worlds</h2>
                 <p>Original animated series, characters and stories designed to inspire, entertain and connect with audiences across platforms and cultures.</p>
             </div>
-            <div class="category-grid fade-in" style="padding:0 2rem; max-width:400px; margin:0 auto;">
+            <div class="category-grid fade-in" style="padding:0 2rem; max-width:500px; margin:0 auto;">
                 <div class="category-card">
-                    <div class="category-card-image light"><span>Original Characters &amp; Stories</span></div>
+                    <div class="category-card-image light">
+                        <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=800&h=450&fit=crop&q=80" alt="Entertainment — original characters and stories" loading="lazy">
+                    </div>
                     <div class="category-card-body">
                         <div class="category-card-title">Original Characters &amp; Stories</div>
                         <p class="category-card-desc">We're exploring original animated characters, stories and worlds designed to inspire and connect across platforms and cultures.</p>
@@ -239,9 +252,11 @@
                 <h2>Ideas Worth Sharing</h2>
                 <p>Founder stories, cultural conversations, interviews and thought pieces that explore the ideas, people and forces shaping creativity, business and culture.</p>
             </div>
-            <div class="category-grid fade-in" style="padding:0 2rem; max-width:400px; margin:0 auto;">
+            <div class="category-grid fade-in" style="padding:0 2rem; max-width:500px; margin:0 auto;">
                 <div class="category-card">
-                    <div class="category-card-image light"><span>Conversations &amp; Culture</span></div>
+                    <div class="category-card-image light">
+                        <img src="https://images.unsplash.com/photo-1457369804613-52c61a468e7d?w=800&h=450&fit=crop&q=80" alt="Editorial — conversations and culture" loading="lazy">
+                    </div>
                     <div class="category-card-body">
                         <div class="category-card-title">Conversations &amp; Culture</div>
                         <p class="category-card-desc">We're developing editorial content exploring the ideas, people and creative forces shaping business, design and culture.</p>
@@ -249,6 +264,11 @@
                 </div>
             </div>
         </section>
+
+        <!-- ═══ CINEMATIC BREAK ═══ -->
+        <div class="cinematic-break">
+            <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=1600&h=600&fit=crop&q=80" alt="" loading="lazy" aria-hidden="true">
+        </div>
 
         <!-- ═══ CREATIVE LAB ═══ -->
         <section class="dark-section">
@@ -258,9 +278,11 @@
                 <h2>Experiments &amp; Explorations</h2>
                 <p>Experimental AI films, new media concepts, creative technology explorations and boundary-pushing projects that challenge what's possible.</p>
             </div>
-            <div class="category-grid fade-in" style="padding:0 2rem; max-width:400px; margin:0 auto;">
+            <div class="category-grid fade-in" style="padding:0 2rem; max-width:500px; margin:0 auto;">
                 <div class="category-card">
-                    <div class="category-card-image dark"><span>AI &amp; Experimental Media</span></div>
+                    <div class="category-card-image dark">
+                        <img src="https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?w=800&h=450&fit=crop&q=80" alt="Creative Lab — AI and experimental media" loading="lazy">
+                    </div>
                     <div class="category-card-body">
                         <div class="category-card-title">AI &amp; Experimental Media</div>
                         <p class="category-card-desc">We're experimenting with AI-powered filmmaking, generative art and emerging creative formats that push the boundaries of what's possible.</p>
