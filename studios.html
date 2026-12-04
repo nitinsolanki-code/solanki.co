@@ -72,8 +72,19 @@
         .section-link-light:hover { color: var(--accent); }
 
         /* ── SECTION 01: Hero ── */
-        .studio-hero { min-height: 90vh; display: flex; align-items: center; justify-content: center; padding: 140px 2rem 100px; text-align: center; position: relative; }
-        .studio-hero-content { max-width: 760px; animation: heroFade 1.2s ease 0.3s backwards; }
+        .studio-hero { min-height: 90vh; display: flex; align-items: center; justify-content: center; padding: 140px 2rem 100px; text-align: center; position: relative; background: url('https://images.unsplash.com/photo-1536240478700-b869070f9279?w=1920&h=1080&fit=crop&q=80') center/cover no-repeat; }
+        .studio-hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(26,28,30,0.55) 0%, rgba(26,28,30,0.7) 100%); z-index: 1; }
+        .studio-hero-content { max-width: 760px; animation: heroFade 1.2s ease 0.3s backwards; position: relative; z-index: 2; }
+        .studio-hero .hero-discipline { color: rgba(252,250,247,0.7); }
+        .studio-hero .lockup-parent { color: rgba(252,250,247,0.7); }
+        .studio-hero .lockup-entity { color: var(--text-on-dark); }
+        .studio-hero .hero-headline { color: var(--text-on-dark); }
+        .studio-hero .hero-sub { color: var(--text-mid-on-dark); }
+        .studio-hero .divider-center { background: var(--accent); }
+        .studio-hero .btn-primary { background: var(--text-on-dark); color: var(--bg-dark); border-color: var(--text-on-dark); }
+        .studio-hero .btn-primary:hover { background: transparent; color: var(--text-on-dark); }
+        .studio-hero .btn-outline { color: var(--text-on-dark); border-color: rgba(252,250,247,0.4); }
+        .studio-hero .btn-outline:hover { background: var(--text-on-dark); color: var(--bg-dark); }
         .hero-discipline { font-family: 'Inter', sans-serif; font-size: 0.65rem; font-weight: 400; letter-spacing: 4px; text-transform: uppercase; color: var(--text-mid); margin-bottom: 2.5rem; }
         .hero-discipline span { margin: 0 0.75rem; opacity: 0.4; }
         .pillar-lockup { margin-bottom: 2rem; }
@@ -92,9 +103,11 @@
         .work-preview-header { text-align: center; margin-bottom: 3rem; }
         .work-preview-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; max-width: 1200px; margin: 0 auto; }
         .work-card { position: relative; overflow: hidden; }
-        .work-card-image { aspect-ratio: 4 / 3; background: linear-gradient(135deg, var(--bg-card), var(--accent)); display: flex; align-items: center; justify-content: center; transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
-        .work-card:hover .work-card-image { transform: scale(1.02); }
-        .work-card-label { font-family: 'Inter', sans-serif; font-size: 0.72rem; font-weight: 400; letter-spacing: 2.5px; text-transform: uppercase; color: var(--text-mid); }
+        .work-card-image { aspect-ratio: 4 / 3; background: linear-gradient(135deg, var(--bg-card), var(--accent)); display: flex; align-items: center; justify-content: center; transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); overflow: hidden; position: relative; }
+        .work-card-image img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        .work-card:hover .work-card-image img { transform: scale(1.05); }
+        .work-card-image .work-card-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(26,28,30,0.6) 100%); z-index: 1; }
+        .work-card-label { font-family: 'Inter', sans-serif; font-size: 0.72rem; font-weight: 400; letter-spacing: 2.5px; text-transform: uppercase; color: var(--text-on-dark); position: relative; z-index: 2; text-shadow: 0 1px 3px rgba(0,0,0,0.3); }
         .work-card-info { padding: 1.25rem 0.25rem; }
         .work-card-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.2rem; font-weight: 400; color: var(--text); margin-bottom: 0.25rem; }
         .work-card-category { font-family: 'Inter', sans-serif; font-size: 0.68rem; font-weight: 300; letter-spacing: 0.5px; color: var(--text-mid); }
@@ -123,8 +136,15 @@
         .capability-tile h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.5rem; font-weight: 400; margin-bottom: 0.75rem; color: var(--text); }
         .capability-tile p { font-size: 0.92rem; line-height: 1.6; color: var(--text-mid); font-weight: 300; }
 
+        /* ── Capability images ── */
+        .capability-tile { position: relative; overflow: hidden; }
+        .capability-tile-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+        .capability-tile:hover .capability-tile-img { opacity: 0.12; }
+
         /* ── SECTION 04: AI ── */
-        .ai-section { background: var(--bg-dark); color: var(--text-on-dark); padding: 120px 2rem; }
+        .ai-section { background: var(--bg-dark); color: var(--text-on-dark); padding: 120px 2rem; position: relative; overflow: hidden; }
+        .ai-section-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.15; }
+        .ai-section .section-inner { position: relative; z-index: 2; }
         .ai-section .eyebrow { color: var(--accent); }
         .ai-section .line-accent { background: var(--accent); }
         .ai-section h2 { color: var(--text-on-dark); font-size: clamp(1.8rem, 4vw, 2.8rem); }
@@ -135,10 +155,13 @@
 
         /* ── SECTION 05: Industries ── */
         .industries-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; margin-top: 3rem; background: rgba(212, 196, 176, 0.4); }
-        .industry-card { background: var(--white); padding: 2.5rem 2rem; text-align: center; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .industry-card { background: var(--white); padding: 0; text-align: center; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); overflow: hidden; position: relative; }
         .industry-card:hover { background: rgba(226, 219, 214, 0.25); }
-        .industry-icon { width: 36px; height: 36px; margin: 0 auto 1rem; color: var(--text-mid); }
-        .industry-card h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.15rem; font-weight: 400; color: var(--text); }
+        .industry-card-img { width: 100%; height: 140px; object-fit: cover; display: block; transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+        .industry-card:hover .industry-card-img { transform: scale(1.05); }
+        .industry-card-body { padding: 1.5rem 1.25rem; }
+        .industry-icon { width: 28px; height: 28px; margin: 0 auto 0.75rem; color: var(--text-mid); }
+        .industry-card h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.1rem; font-weight: 400; color: var(--text); }
 
         /* ── SECTION 06: Engagement Models ── */
         .engagement-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; margin-top: 3rem; }
@@ -165,15 +188,19 @@
         .originals-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; max-width: 1000px; margin: 0 auto; }
         .originals-card { background: rgba(252, 250, 247, 0.04); border: 1px solid rgba(212, 196, 176, 0.15); padding: 0; overflow: hidden; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
         .originals-card:hover { border-color: rgba(212, 196, 176, 0.35); background: rgba(252, 250, 247, 0.07); }
-        .originals-card-image { aspect-ratio: 16 / 9; background: linear-gradient(135deg, rgba(212, 196, 176, 0.15), rgba(212, 196, 176, 0.05)); display: flex; align-items: center; justify-content: center; }
-        .originals-card-image span { font-family: 'Inter', sans-serif; font-size: 0.68rem; font-weight: 400; letter-spacing: 2px; text-transform: uppercase; color: var(--text-mid-on-dark); }
+        .originals-card-image { aspect-ratio: 16 / 9; background: linear-gradient(135deg, rgba(212, 196, 176, 0.15), rgba(212, 196, 176, 0.05)); display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
+        .originals-card-image img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        .originals-card:hover .originals-card-image img { transform: scale(1.05); }
+        .originals-card-image span { font-family: 'Inter', sans-serif; font-size: 0.68rem; font-weight: 400; letter-spacing: 2px; text-transform: uppercase; color: var(--text-mid-on-dark); position: relative; z-index: 2; }
         .originals-card-body { padding: 1.5rem 2rem 2rem; }
         .originals-card h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.3rem; font-weight: 400; color: var(--text-on-dark); margin-bottom: 0.5rem; }
         .originals-card p { font-size: 0.88rem; line-height: 1.6; color: var(--text-mid-on-dark); font-weight: 300; }
         .originals-footer { text-align: center; margin-top: 3rem; }
 
         /* ── Agency Partnerships Teaser ── */
-        .partnerships-teaser { padding: 120px 2rem; text-align: center; background: var(--bg-card); }
+        .partnerships-teaser { padding: 120px 2rem; text-align: center; background: url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1600&h=900&fit=crop&q=80') center/cover no-repeat; position: relative; }
+        .partnerships-teaser::before { content: ''; position: absolute; inset: 0; background: rgba(226, 219, 214, 0.92); z-index: 0; }
+        .partnerships-teaser > * { position: relative; z-index: 1; }
         .partnerships-teaser h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 400; margin-bottom: 1.5rem; }
         .partnerships-teaser p { font-size: 1rem; line-height: 1.7; color: var(--text-mid); font-weight: 300; max-width: 600px; margin: 0 auto 1.5rem; }
         .partnerships-tags { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: 2rem; margin-bottom: 2.5rem; }
@@ -339,21 +366,33 @@
             </div>
             <div class="work-preview-grid fade-in">
                 <div class="work-card">
-                    <div class="work-card-image"><span class="work-card-label">Film Production</span></div>
+                    <div class="work-card-image">
+                        <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=800&h=600&fit=crop&q=80" alt="Film production" loading="lazy">
+                        <div class="work-card-overlay"></div>
+                        <span class="work-card-label">Film Production</span>
+                    </div>
                     <div class="work-card-info">
                         <div class="work-card-title">Cinematic Brand Film</div>
                         <div class="work-card-category">Film &amp; AI Production</div>
                     </div>
                 </div>
                 <div class="work-card">
-                    <div class="work-card-image"><span class="work-card-label">Brand Identity</span></div>
+                    <div class="work-card-image">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=800&h=600&fit=crop&q=80" alt="Brand identity design" loading="lazy">
+                        <div class="work-card-overlay"></div>
+                        <span class="work-card-label">Brand Identity</span>
+                    </div>
                     <div class="work-card-info">
                         <div class="work-card-title">Visual Identity System</div>
                         <div class="work-card-category">Branding &amp; Visual Identity</div>
                     </div>
                 </div>
                 <div class="work-card">
-                    <div class="work-card-image"><span class="work-card-label">Photography</span></div>
+                    <div class="work-card-image">
+                        <img src="https://images.unsplash.com/photo-1448630360428-65456885c650?w=800&h=600&fit=crop&q=80" alt="Architectural photography" loading="lazy">
+                        <div class="work-card-overlay"></div>
+                        <span class="work-card-label">Photography</span>
+                    </div>
                     <div class="work-card-info">
                         <div class="work-card-title">Architectural Storytelling</div>
                         <div class="work-card-category">Photography &amp; Visual Arts</div>
@@ -371,8 +410,7 @@
                 <div class="eyebrow">The Vision</div>
                 <div class="line-accent"></div>
                 <h2>The Art of What's Possible</h2>
-                <p>At Mora Sol Studios, we combine human artistry with the power of artificial intelligence to create experiences that were once unimaginable. From a single brand identity to a cinematic campaign, from original animated characters to immersive digital experiences, we bring ideas to life with imagination, precision and purpose.</p>
-                <p>We are not defined by a single medium, technology or creative discipline. We are defined by our ability to turn a vision into something extraordinary.</p>
+                <p>We combine human artistry with artificial intelligence to create experiences that were once unimaginable — from cinematic campaigns to original entertainment, we bring ideas to life with imagination, precision and purpose.</p>
                 <div class="vision-pillars">
                     <div class="vision-pillar">
                         <div class="pillar-word">Strategy</div>
@@ -389,11 +427,6 @@
                 </div>
             </div>
         </section>
-
-        <!-- ═══ PULL QUOTE ═══ -->
-        <div class="pull-quote fade-in">
-            "The best brands are not built through marketing. They are built through storytelling."
-        </div>
 
         <!-- ═══ SECTION 03: CAPABILITIES ═══ -->
         <section class="section" id="capabilities">
@@ -451,6 +484,7 @@
 
         <!-- ═══ SECTION 04: AI ═══ -->
         <section class="ai-section" id="ai-studio">
+            <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=1920&h=1080&fit=crop&q=80" alt="" class="ai-section-bg" loading="lazy" aria-hidden="true">
             <div class="section-inner fade-in">
                 <div class="eyebrow">The Next Frontier</div>
                 <div class="line-accent"></div>
@@ -482,40 +516,58 @@
             <div class="container">
                 <div class="industries-grid fade-in">
                     <div class="industry-card">
-                        <svg class="industry-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M6 30V14l12-8 12 8v16"/><path d="M14 30v-8h8v8"/></svg>
-                        <h3>Luxury Real Estate</h3>
+                        <img class="industry-card-img" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=400&h=280&fit=crop&q=80" alt="Luxury real estate" loading="lazy">
+                        <div class="industry-card-body">
+                            <h3>Luxury Real Estate</h3>
+                        </div>
                     </div>
                     <div class="industry-card">
-                        <svg class="industry-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 28c4-8 10-14 14-14s10 6 14 14"/><circle cx="18" cy="14" r="3"/></svg>
-                        <h3>Hospitality &amp; Travel</h3>
+                        <img class="industry-card-img" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=400&h=280&fit=crop&q=80" alt="Hospitality" loading="lazy">
+                        <div class="industry-card-body">
+                            <h3>Hospitality &amp; Travel</h3>
+                        </div>
                     </div>
                     <div class="industry-card">
-                        <svg class="industry-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="18" cy="18" r="12"/><path d="M18 6v24M6 18h24"/><path d="M10 10l16 16M26 10L10 26"/></svg>
-                        <h3>Luxury &amp; Lifestyle</h3>
+                        <img class="industry-card-img" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&h=280&fit=crop&q=80" alt="Luxury lifestyle" loading="lazy">
+                        <div class="industry-card-body">
+                            <h3>Luxury &amp; Lifestyle</h3>
+                        </div>
                     </div>
                     <div class="industry-card">
-                        <svg class="industry-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="6" y="10" width="24" height="16" rx="2"/><path d="M12 10V8a6 6 0 0112 0v2"/></svg>
-                        <h3>Technology</h3>
+                        <img class="industry-card-img" src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=400&h=280&fit=crop&q=80" alt="Technology" loading="lazy">
+                        <div class="industry-card-body">
+                            <h3>Technology</h3>
+                        </div>
                     </div>
                     <div class="industry-card">
-                        <svg class="industry-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M18 4v28M4 18l6-6v12l8-8v8l8-8v12l6-6"/></svg>
-                        <h3>Private Equity &amp; Finance</h3>
+                        <img class="industry-card-img" src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=400&h=280&fit=crop&q=80" alt="Finance" loading="lazy">
+                        <div class="industry-card-body">
+                            <h3>Private Equity &amp; Finance</h3>
+                        </div>
                     </div>
                     <div class="industry-card">
-                        <svg class="industry-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M18 6l4 8h8l-6 5 2 9-8-5-8 5 2-9-6-5h8z"/></svg>
-                        <h3>Healthcare &amp; Life Sciences</h3>
+                        <img class="industry-card-img" src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=400&h=280&fit=crop&q=80" alt="Healthcare" loading="lazy">
+                        <div class="industry-card-body">
+                            <h3>Healthcare &amp; Life Sciences</h3>
+                        </div>
                     </div>
                     <div class="industry-card">
-                        <svg class="industry-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="4" y="8" width="28" height="20" rx="2"/><path d="M4 14h28"/><circle cx="10" cy="22" r="2"/></svg>
-                        <h3>Manufacturing</h3>
+                        <img class="industry-card-img" src="https://images.unsplash.com/photo-1565043666747-69f6646db940?w=400&h=280&fit=crop&q=80" alt="Manufacturing" loading="lazy">
+                        <div class="industry-card-body">
+                            <h3>Manufacturing</h3>
+                        </div>
                     </div>
                     <div class="industry-card">
-                        <svg class="industry-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="18" cy="16" r="8"/><path d="M10 28c0-4 3.5-7 8-7s8 3 8 7"/></svg>
-                        <h3>Sports &amp; Equestrian</h3>
+                        <img class="industry-card-img" src="https://images.unsplash.com/photo-1534854638093-bada1813ca19?w=400&h=280&fit=crop&q=80" alt="Equestrian" loading="lazy">
+                        <div class="industry-card-body">
+                            <h3>Sports &amp; Equestrian</h3>
+                        </div>
                     </div>
                     <div class="industry-card">
-                        <svg class="industry-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 28h28"/><path d="M8 28l4-16 14 8z"/><path d="M12 12V8"/></svg>
-                        <h3>Yachting &amp; Aviation</h3>
+                        <img class="industry-card-img" src="https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?w=400&h=280&fit=crop&q=80" alt="Yachting" loading="lazy">
+                        <div class="industry-card-body">
+                            <h3>Yachting &amp; Aviation</h3>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -607,21 +659,27 @@
             </div>
             <div class="originals-grid fade-in">
                 <div class="originals-card">
-                    <div class="originals-card-image"><span>Entertainment</span></div>
+                    <div class="originals-card-image">
+                        <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=800&h=450&fit=crop&q=80" alt="Entertainment" loading="lazy">
+                    </div>
                     <div class="originals-card-body">
                         <h3>Entertainment</h3>
                         <p>Original animated series, characters and stories designed to inspire and connect.</p>
                     </div>
                 </div>
                 <div class="originals-card">
-                    <div class="originals-card-image"><span>Editorial</span></div>
+                    <div class="originals-card-image">
+                        <img src="https://images.unsplash.com/photo-1457369804613-52c61a468e7d?w=800&h=450&fit=crop&q=80" alt="Editorial" loading="lazy">
+                    </div>
                     <div class="originals-card-body">
                         <h3>Editorial</h3>
                         <p>Founder stories, cultural conversations and interviews that explore ideas worth sharing.</p>
                     </div>
                 </div>
                 <div class="originals-card">
-                    <div class="originals-card-image"><span>Creative Lab</span></div>
+                    <div class="originals-card-image">
+                        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&h=450&fit=crop&q=80" alt="Creative Lab" loading="lazy">
+                    </div>
                     <div class="originals-card-body">
                         <h3>Creative Lab</h3>
                         <p>Experimental AI films, new media concepts and creative explorations that push boundaries.</p>
