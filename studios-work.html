@@ -67,8 +67,13 @@
         .section p { font-size: 1rem; line-height: 1.7; color: var(--text-mid); font-weight: 300; margin-bottom: 1.5rem; }
 
         /* ── Hero ── */
-        .pillar-hero { min-height: 60vh; display: flex; align-items: center; justify-content: center; padding: 120px 2rem 80px; text-align: center; }
-        .pillar-hero-content { max-width: 700px; animation: heroFade 1.2s ease 0.3s backwards; }
+        .pillar-hero { min-height: 60vh; display: flex; align-items: center; justify-content: center; padding: 120px 2rem 80px; text-align: center; position: relative; background: url('https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=1920&h=1080&fit=crop&q=80') center/cover no-repeat; }
+        .pillar-hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(26,28,30,0.5) 0%, rgba(26,28,30,0.7) 100%); z-index: 1; }
+        .pillar-hero-content { max-width: 700px; animation: heroFade 1.2s ease 0.3s backwards; position: relative; z-index: 2; }
+        .pillar-hero .lockup-parent { color: rgba(252,250,247,0.7); }
+        .pillar-hero .lockup-entity { color: var(--text-on-dark); }
+        .pillar-hero .hero-headline { color: var(--text-on-dark); }
+        .pillar-hero .hero-sub { color: var(--text-mid-on-dark); }
         .pillar-lockup { margin-bottom: 2rem; }
         .pillar-lockup .lockup-parent { font-family: 'Inter', sans-serif; font-size: 0.62rem; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: var(--text-mid); margin-bottom: 8px; }
         .pillar-lockup .lockup-entity { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(2.8rem, 7vw, 5rem); font-weight: 300; letter-spacing: clamp(6px, 1.5vw, 14px); color: var(--text); line-height: 1.15; }
@@ -85,9 +90,11 @@
         .portfolio-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; max-width: 1200px; margin: 3rem auto 0; padding: 0 2rem; }
         .project-card { opacity: 1; transition: opacity 0.4s, transform 0.4s; }
         .project-card.hidden { opacity: 0; position: absolute; pointer-events: none; }
-        .project-card-image { aspect-ratio: 4 / 3; background: linear-gradient(135deg, var(--bg-card), var(--accent)); display: flex; align-items: center; justify-content: center; overflow: hidden; transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
-        .project-card:hover .project-card-image { transform: scale(1.02); }
-        .project-card-label { font-family: 'Inter', sans-serif; font-size: 0.72rem; font-weight: 400; letter-spacing: 2.5px; text-transform: uppercase; color: var(--text-mid); }
+        .project-card-image { aspect-ratio: 4 / 3; background: linear-gradient(135deg, var(--bg-card), var(--accent)); display: flex; align-items: center; justify-content: center; overflow: hidden; transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); position: relative; }
+        .project-card-image img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        .project-card:hover .project-card-image img { transform: scale(1.05); }
+        .project-card-image .project-card-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, rgba(26,28,30,0.55) 100%); z-index: 1; }
+        .project-card-label { font-family: 'Inter', sans-serif; font-size: 0.72rem; font-weight: 400; letter-spacing: 2.5px; text-transform: uppercase; color: var(--text-on-dark); position: relative; z-index: 2; text-shadow: 0 1px 4px rgba(0,0,0,0.4); }
         .project-card-info { padding: 1.5rem 0.25rem; }
         .project-card-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.4rem; font-weight: 400; color: var(--text); margin-bottom: 0.35rem; }
         .project-card-discipline { font-family: 'Inter', sans-serif; font-size: 0.68rem; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem; }
@@ -227,7 +234,11 @@
                 <p>The work below represents a combination of creative concepts, internal originals and capability demonstrations. Client work is presented with permission or under NDA-compliant descriptions.</p>
             </div>
             <div class="project-card" data-discipline="film">
-                <div class="project-card-image"><span class="project-card-label">Film Production</span></div>
+                <div class="project-card-image">
+                    <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=800&h=600&fit=crop&q=80" alt="Film production" loading="lazy">
+                    <div class="project-card-overlay"></div>
+                    <span class="project-card-label">Film Production</span>
+                </div>
                 <div class="project-card-info">
                     <span class="project-classification">Creative Concept</span>
                     <div class="project-card-title">Cinematic Brand Film</div>
@@ -236,7 +247,11 @@
                 </div>
             </div>
             <div class="project-card" data-discipline="branding">
-                <div class="project-card-image"><span class="project-card-label">Brand Identity</span></div>
+                <div class="project-card-image">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=800&h=600&fit=crop&q=80" alt="Brand identity design" loading="lazy">
+                    <div class="project-card-overlay"></div>
+                    <span class="project-card-label">Brand Identity</span>
+                </div>
                 <div class="project-card-info">
                     <span class="project-classification">Capability Demo</span>
                     <div class="project-card-title">Visual Identity System</div>
@@ -245,7 +260,11 @@
                 </div>
             </div>
             <div class="project-card" data-discipline="ai">
-                <div class="project-card-image"><span class="project-card-label">AI Creative</span></div>
+                <div class="project-card-image">
+                    <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800&h=600&fit=crop&q=80" alt="AI creative production" loading="lazy">
+                    <div class="project-card-overlay"></div>
+                    <span class="project-card-label">AI Creative</span>
+                </div>
                 <div class="project-card-info">
                     <span class="project-classification">Original</span>
                     <div class="project-card-title">AI Character Exploration</div>
@@ -254,7 +273,11 @@
                 </div>
             </div>
             <div class="project-card" data-discipline="photography">
-                <div class="project-card-image"><span class="project-card-label">Photography</span></div>
+                <div class="project-card-image">
+                    <img src="https://images.unsplash.com/photo-1448630360428-65456885c650?w=800&h=600&fit=crop&q=80" alt="Architectural photography" loading="lazy">
+                    <div class="project-card-overlay"></div>
+                    <span class="project-card-label">Photography</span>
+                </div>
                 <div class="project-card-info">
                     <span class="project-classification">Creative Concept</span>
                     <div class="project-card-title">Architectural Visual Series</div>
