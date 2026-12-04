@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mora Sol Studios | AI Creative Studio | Solanki Co</title>
+    <meta name="description" content="AI-powered creative production from Mora Sol Studios — cinematic films, virtual characters, generative design and intelligent creative workflows.">
+    <meta property="og:title" content="Mora Sol Studios – AI Creative Studio">
+    <meta property="og:description" content="AI-powered creative production — cinematic films, virtual characters, generative design and intelligent creative workflows.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://solanki.co/studios-ai.html">
+    <link rel="canonical" href="https://solanki.co/studios-ai.html">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='8' fill='%23E2DBD6'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='28' font-weight='300' fill='%231A1C1E' letter-spacing='2'%3ES%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --bg: #FCFAF7; --bg-card: #E2DBD6; --accent: #D4C4B0; --text: #1A1C1E; --text-mid: rgb(120, 110, 100); --white: #FFFFFF; --bg-dark: #1A1C1E; --text-on-dark: #FCFAF7; --text-mid-on-dark: rgba(252, 250, 247, 0.6); }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+        h1, h2, h3, h4 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; line-height: 1.25; }
+
+        /* ── Header ── */
+        header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 18px 20px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; background: rgba(252, 250, 247, 0.95); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        header.scrolled { border-bottom: 1px solid rgba(212, 196, 176, 0.3); }
+        .hamburger { display: flex; align-items: center; gap: 10px; background: none; border: none; cursor: pointer; padding: 0; z-index: 1001; }
+        .hamburger-lines { display: flex; flex-direction: column; justify-content: center; width: 20px; height: 14px; }
+        .hamburger-lines span { display: block; width: 100%; height: 1px; background: var(--text); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .hamburger-lines span:first-child { margin-bottom: 5px; }
+        .hamburger-label { font-family: 'Inter', sans-serif; font-size: 0.55rem; font-weight: 400; letter-spacing: 2px; text-transform: uppercase; color: var(--text); display: none; }
+        .hamburger.active .hamburger-lines span:first-child { transform: rotate(45deg) translate(2px, 2px); }
+        .hamburger.active .hamburger-lines span:last-child { transform: rotate(-45deg) translate(2px, -2px); }
+        .hamburger.active .hamburger-label { visibility: hidden; }
+        .header-logo { text-decoration: none; display: flex; align-items: center; gap: 0.6rem; justify-self: center; }
+        .logo-mark { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.4rem; font-weight: 300; color: var(--text); width: 36px; height: 36px; background: var(--bg-card); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .logo-divider { width: 1px; height: 28px; background: var(--accent); }
+        .logo-text { display: flex; flex-direction: column; align-items: center; line-height: 1; }
+        .logo-name { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.15rem; font-weight: 300; color: var(--text); letter-spacing: 3px; padding-right: 3px; }
+        .logo-co { font-family: 'Inter', sans-serif; font-size: 0.5rem; font-weight: 300; color: var(--text-mid); letter-spacing: 1.5px; padding-right: 1.5px; margin-top: 3px; }
+        .nav-desktop { display: none; align-items: center; gap: 40px; }
+        .nav-desktop a { font-size: 0.625rem; font-weight: 400; color: var(--text); text-decoration: none; letter-spacing: 1.2px; text-transform: uppercase; transition: opacity 0.4s; }
+        .nav-desktop a:hover { opacity: 0.5; }
+        .header-right { display: flex; justify-content: flex-end; }
+        .connect-btn { display: inline-flex; align-items: center; justify-content: center; font-family: 'Inter', sans-serif; background: var(--bg-card); color: var(--text); border: 1px solid transparent; text-decoration: none; font-size: 0.6rem; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; padding: 10px 14px; min-height: 44px; white-space: nowrap; transition: opacity 0.4s; }
+        .connect-btn:hover { background: var(--accent); }
+        .mobile-nav { position: fixed; top: 0; left: 0; bottom: 0; width: 320px; max-width: 85vw; background: var(--bg); z-index: 1002; display: flex; flex-direction: column; align-items: flex-start; padding: 6rem 2.5rem 3rem; transform: translateX(-100%); transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .mobile-nav.active { transform: translateX(0); box-shadow: 4px 0 24px rgba(0, 0, 0, 0.08); }
+        .mobile-nav a { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.8rem; font-weight: 400; color: var(--text); text-decoration: none; padding: 0.65rem 0; width: 100%; transition: opacity 0.3s; }
+        .mobile-nav a:hover { opacity: 0.5; }
+
+        .studios-subnav { display: flex; justify-content: center; gap: 2rem; padding: 12px 2rem; border-bottom: 1px solid rgba(212, 196, 176, 0.25); background: var(--bg); }
+        .studios-subnav a { font-family: 'Inter', sans-serif; font-size: 0.65rem; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-mid); text-decoration: none; transition: color 0.3s; padding: 2px 0; }
+        .studios-subnav a:hover { color: var(--text); }
+        .studios-subnav a.active { color: var(--text); border-bottom: 1px solid var(--text); }
+
+        main { margin-top: 72px; }
+        .eyebrow { font-family: 'Inter', sans-serif; font-size: 0.75rem; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-mid); margin-bottom: 1.25rem; }
+        .line-accent { width: 48px; height: 2px; background: var(--text); margin-bottom: 1.5rem; }
+        .divider-center { width: 48px; height: 2px; background: var(--text); margin: 2rem auto; }
+        .section { padding: 100px 2rem; }
+        .section.alt { background: var(--bg-card); }
+        .section-inner { max-width: 720px; margin: 0 auto; }
+        .section h2 { font-size: clamp(1.6rem, 3.5vw, 2.6rem); font-weight: 400; margin-bottom: 1.5rem; }
+        .section p { font-size: 1rem; line-height: 1.7; color: var(--text-mid); font-weight: 300; margin-bottom: 1.5rem; }
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        /* ── Hero ── */
+        .pillar-hero { min-height: 60vh; display: flex; align-items: center; justify-content: center; padding: 120px 2rem 80px; text-align: center; }
+        .pillar-hero-content { max-width: 700px; animation: heroFade 1.2s ease 0.3s backwards; }
+        .pillar-lockup { margin-bottom: 2rem; }
+        .pillar-lockup .lockup-parent { font-family: 'Inter', sans-serif; font-size: 0.62rem; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: var(--text-mid); margin-bottom: 8px; }
+        .pillar-lockup .lockup-entity { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(2.8rem, 7vw, 5rem); font-weight: 300; letter-spacing: clamp(6px, 1.5vw, 14px); color: var(--text); line-height: 1.15; }
+        .hero-headline { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.6rem, 3.5vw, 2.4rem); font-weight: 400; font-style: italic; color: var(--text); margin-bottom: 1.5rem; line-height: 1.3; }
+        .hero-sub { font-size: 1rem; color: var(--text-mid); line-height: 1.7; font-weight: 300; max-width: 560px; margin: 0 auto; }
+
+        /* ── AI Capabilities (dark) ── */
+        .ai-capabilities { background: var(--bg-dark); color: var(--text-on-dark); padding: 120px 2rem; }
+        .ai-capabilities .eyebrow { color: var(--accent); }
+        .ai-capabilities .line-accent { background: var(--accent); }
+        .ai-capabilities h2 { color: var(--text-on-dark); font-size: clamp(1.8rem, 4vw, 2.8rem); }
+        .ai-capabilities p { color: var(--text-mid-on-dark); }
+        .ai-grid { display: grid; grid-template-columns: 1fr; gap: 1px; margin-top: 3rem; background: rgba(212, 196, 176, 0.15); }
+        .ai-tile { background: var(--bg-dark); padding: 2.5rem; transition: all 0.4s; }
+        .ai-tile:hover { background: rgba(252, 250, 247, 0.04); }
+        .ai-tile-num { font-family: 'Inter', sans-serif; font-size: 0.65rem; font-weight: 500; letter-spacing: 2px; color: var(--accent); margin-bottom: 1rem; }
+        .ai-tile h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.3rem; font-weight: 400; color: var(--text-on-dark); margin-bottom: 0.5rem; }
+        .ai-tile p { font-size: 0.92rem; line-height: 1.6; color: var(--text-mid-on-dark); font-weight: 300; margin: 0; }
+
+        /* ── Use Cases ── */
+        .use-cases-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; margin-top: 3rem; }
+        .use-case-card { padding: 2.5rem; background: var(--white); border: 1px solid rgba(212, 196, 176, 0.5); }
+        .use-case-card .scenario { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.2rem; font-weight: 400; font-style: italic; color: var(--text); margin-bottom: 0.75rem; line-height: 1.4; }
+        .use-case-card p { font-size: 0.92rem; line-height: 1.6; color: var(--text-mid); font-weight: 300; margin: 0; }
+
+        /* ── Visual Demo ── */
+        .demo-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin-top: 3rem; max-width: 1000px; margin-left: auto; margin-right: auto; }
+        .demo-card { aspect-ratio: 16 / 9; background: linear-gradient(135deg, var(--bg-card), var(--accent)); display: flex; align-items: center; justify-content: center; transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+        .demo-card:hover { transform: scale(1.02); }
+        .demo-card span { font-family: 'Inter', sans-serif; font-size: 0.72rem; font-weight: 400; letter-spacing: 2.5px; text-transform: uppercase; color: var(--text-mid); }
+
+        /* ── Philosophy ── */
+        .pull-quote { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.3rem, 2.8vw, 1.7rem); font-weight: 400; font-style: italic; color: var(--text); line-height: 1.6; text-align: center; max-width: 640px; margin: 0 auto; padding: 80px 2rem; }
+
+        /* ── CTA ── */
+        .cta-section { text-align: center; padding: 120px 2rem; }
+        .cta-section h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin-bottom: 1rem; }
+        .cta-section p { font-size: 1rem; color: var(--text-mid); font-weight: 300; max-width: 540px; margin: 0 auto 2.5rem; line-height: 1.7; }
+        .btn-primary { display: inline-block; font-family: 'Inter', sans-serif; font-size: 0.68rem; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; color: var(--bg); background: var(--text); text-decoration: none; padding: 14px 32px; border: 1px solid var(--text); transition: all 0.3s; }
+        .btn-primary:hover { background: transparent; color: var(--text); }
+
+        .back-link { display: inline-flex; align-items: center; gap: 0.5rem; font-family: 'Inter', sans-serif; font-size: 0.72rem; font-weight: 500; color: var(--text); text-decoration: none; letter-spacing: 1px; text-transform: uppercase; border-bottom: 1px solid var(--text); padding-bottom: 2px; transition: all 0.3s; }
+        .back-link:hover { color: var(--accent); border-color: var(--accent); }
+        .back-section { text-align: center; padding: 60px 2rem 80px; }
+
+        footer { background: var(--bg); border-top: 1px solid rgba(212, 196, 176, 0.4); padding: 4rem 2rem 3rem; text-align: center; }
+        .footer-wordmark { display: flex; align-items: center; justify-content: center; gap: 0.6rem; margin-bottom: 1.5rem; }
+        .footer-mark { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.2rem; font-weight: 300; color: var(--text); width: 32px; height: 32px; background: var(--bg-card); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .footer-divider { width: 1px; height: 24px; background: var(--accent); }
+        .footer-text { display: flex; flex-direction: column; align-items: center; line-height: 1; }
+        .footer-name { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.15rem; font-weight: 300; letter-spacing: 3px; padding-right: 3px; color: var(--text); }
+        .footer-co { font-family: 'Inter', sans-serif; font-size: 0.5rem; font-weight: 300; color: var(--text-mid); letter-spacing: 1.5px; padding-right: 1.5px; margin-top: 3px; }
+        .footer-rule { width: 48px; height: 2px; background: var(--text); margin: 0 auto 1.5rem; }
+        .footer-copy { font-size: 0.75rem; color: var(--text-mid); letter-spacing: 0.5px; margin-bottom: 1.25rem; font-weight: 300; }
+        .footer-socials { display: flex; justify-content: center; gap: 1.25rem; margin-bottom: 1.5rem; }
+        .footer-socials a { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 1px solid rgba(212, 196, 176, 0.5); border-radius: 50%; transition: all 0.3s; }
+        .footer-socials a:hover { border-color: var(--accent); background: rgba(237, 232, 227, 0.4); }
+        .footer-socials a svg { width: 14px; height: 14px; fill: var(--text-mid); transition: fill 0.3s; }
+        .footer-socials a:hover svg { fill: var(--text); }
+        .footer-links { display: flex; justify-content: center; gap: 2rem; }
+        .footer-links a { font-size: 0.72rem; color: var(--text-mid); text-decoration: none; letter-spacing: 0.5px; transition: color 0.3s; }
+        .footer-links a:hover { color: var(--text); }
+
+        .fade-in { opacity: 0; transform: translateY(40px); transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        @keyframes heroFade { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 767px) {
+            .studios-subnav { gap: 1rem; flex-wrap: wrap; padding: 10px 1.5rem; }
+            .studios-subnav a { font-size: 0.6rem; letter-spacing: 1px; }
+        }
+        @media (min-width: 768px) {
+            header { padding: 20px 40px; gap: 20px; }
+            .hamburger-label { display: block; }
+            .connect-btn { font-size: 0.65rem; padding: 11px 20px; }
+            .ai-grid { grid-template-columns: repeat(2, 1fr); }
+            .use-cases-grid { grid-template-columns: repeat(2, 1fr); }
+            .demo-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+        @media (min-width: 1024px) {
+            header { padding: 22px 60px; }
+            .nav-desktop { display: flex; justify-self: end; }
+            .nav-desktop .connect-btn { font-size: 0.7rem; padding: 12px 28px; }
+            .header-right { display: none; }
+            .ai-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .fade-in { opacity: 1; transform: none; transition: none; }
+            .pillar-hero-content { animation: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+            <div class="hamburger-lines"><span></span><span></span></div>
+            <span class="hamburger-label">Menu</span>
+        </button>
+        <a href="index.html" class="header-logo">
+            <span class="logo-mark">S</span><span class="logo-divider"></span>
+            <span class="logo-text"><span class="logo-name">SOLANKI</span><span class="logo-co">CO</span></span>
+        </a>
+        <div class="header-right"><a href="connect.html" class="connect-btn">Connect</a></div>
+        <nav class="nav-desktop">
+            <a href="foundation.html">Foundation</a><a href="capital.html">Capital</a><a href="advisory.html">Advisory</a>
+            <a href="digital.html">Digital</a><a href="studios.html" class="active">Studios</a><a href="travel.html">Travel</a>
+            <a href="connect.html" class="connect-btn">Connect</a>
+        </nav>
+    </header>
+    <nav class="mobile-nav" id="mobileNav">
+        <a href="foundation.html">Foundation</a><a href="capital.html">Capital</a><a href="advisory.html">Advisory</a>
+        <a href="digital.html">Digital</a><a href="studios.html">Studios</a><a href="travel.html">Travel</a>
+    </nav>
+
+    <main>
+        <nav class="studios-subnav" aria-label="Studios navigation">
+            <a href="studios.html">Overview</a><a href="studios-work.html">Selected Work</a>
+            <a href="studios-ai.html" class="active">AI Studio</a><a href="studios-partners.html">Partnerships</a>
+            <a href="studios-originals.html">Originals</a>
+        </nav>
+
+        <section class="pillar-hero">
+            <div class="pillar-hero-content">
+                <div class="pillar-lockup">
+                    <div class="lockup-parent">MORA SOL</div>
+                    <div class="lockup-entity">STUDIOS</div>
+                </div>
+                <h1 class="hero-headline">Imagine Beyond Reality.</h1>
+                <p class="hero-sub">Artificial intelligence is not a replacement for creativity. It is an expansion of what creativity can achieve.</p>
+            </div>
+        </section>
+
+        <!-- ═══ VISION ═══ -->
+        <section class="section">
+            <div class="section-inner fade-in">
+                <div class="eyebrow">The AI Creative Studio</div>
+                <div class="line-accent"></div>
+                <h2>Where Art Meets Intelligence</h2>
+                <p>At Mora Sol Studios, AI is a creative instrument — not an autopilot. Every AI-generated asset is guided by human artistic direction, grounded in strategy and refined with the same care we bring to traditional production.</p>
+                <p>The result is creative work that would be impossible through conventional means alone: cinematic worlds built without physical sets, characters that can represent brands across languages and cultures, and visual assets produced at a speed and scale that transforms what's commercially viable.</p>
+            </div>
+        </section>
+
+        <!-- ═══ AI CAPABILITIES ═══ -->
+        <section class="ai-capabilities">
+            <div class="section-inner fade-in">
+                <div class="eyebrow">AI Creative Capabilities</div>
+                <div class="line-accent"></div>
+                <h2>What We Create With AI</h2>
+                <p>A complete range of AI-powered creative production, from concept to delivery.</p>
+            </div>
+            <div class="container">
+                <div class="ai-grid fade-in">
+                    <div class="ai-tile">
+                        <div class="ai-tile-num">01</div>
+                        <h3>AI Cinematic Production</h3>
+                        <p>Brand films, commercials and visual storytelling created with AI-powered production techniques that deliver cinematic quality without conventional production constraints.</p>
+                    </div>
+                    <div class="ai-tile">
+                        <div class="ai-tile-num">02</div>
+                        <h3>Virtual Characters &amp; Digital Spokespersons</h3>
+                        <p>Custom AI-generated characters for brand representation, training, storytelling and multilingual communication across markets.</p>
+                    </div>
+                    <div class="ai-tile">
+                        <div class="ai-tile-num">03</div>
+                        <h3>Generative Visual Design</h3>
+                        <p>AI-generated imagery, product visualizations, marketing assets and creative concepts at a speed and scale that transforms campaign production.</p>
+                    </div>
+                    <div class="ai-tile">
+                        <div class="ai-tile-num">04</div>
+                        <h3>Synthetic Environments</h3>
+                        <p>Virtual worlds, immersive backgrounds, architectural visualization and experiential scenes without physical production or location shoots.</p>
+                    </div>
+                    <div class="ai-tile">
+                        <div class="ai-tile-num">05</div>
+                        <h3>AI-Enhanced Photography</h3>
+                        <p>Creative post-production, compositing, scene extension, background replacement and artistic manipulation that elevates photographic assets.</p>
+                    </div>
+                    <div class="ai-tile">
+                        <div class="ai-tile-num">06</div>
+                        <h3>Rapid Creative Prototyping</h3>
+                        <p>Fast concept visualization, storyboard generation, mood exploration and creative direction testing before committing to full production.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ USE CASES ═══ -->
+        <section class="section">
+            <div class="section-inner fade-in">
+                <div class="eyebrow">Commercial Applications</div>
+                <div class="line-accent"></div>
+                <h2>Real-World Creative Challenges</h2>
+                <p>AI creative production solves real business problems — faster timelines, broader reach and creative possibilities that weren't previously accessible.</p>
+            </div>
+            <div class="container">
+                <div class="use-cases-grid fade-in">
+                    <div class="use-case-card">
+                        <div class="scenario">"We need 50 social assets in 3 days for a luxury resort launch."</div>
+                        <p>AI-powered visual generation creates on-brand lifestyle imagery, property visualizations and social content at the speed your campaign demands.</p>
+                    </div>
+                    <div class="use-case-card">
+                        <div class="scenario">"We need a brand film but don't have a $200K production budget."</div>
+                        <p>AI cinematic production delivers cinematic-quality brand storytelling at a fraction of traditional production costs, without sacrificing creative ambition.</p>
+                    </div>
+                    <div class="use-case-card">
+                        <div class="scenario">"We need architectural visualization before construction begins."</div>
+                        <p>Synthetic environments create photorealistic property visualizations, interior concepts and experiential previews from architectural plans.</p>
+                    </div>
+                    <div class="use-case-card">
+                        <div class="scenario">"We need multilingual video content across 8 markets."</div>
+                        <p>Digital spokespersons and AI-powered localization create culturally adapted video content across languages without reshooting.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ VISUAL DEMOS ═══ -->
+        <section class="section alt">
+            <div class="section-inner fade-in" style="text-align:center;">
+                <div class="eyebrow">See It in Action</div>
+                <div class="line-accent" style="margin-left:auto;margin-right:auto;"></div>
+                <h2>AI Creative Production</h2>
+            </div>
+            <div class="demo-grid fade-in">
+                <div class="demo-card"><span>AI Film</span></div>
+                <div class="demo-card"><span>Virtual Character</span></div>
+                <div class="demo-card"><span>Generative Design</span></div>
+            </div>
+        </section>
+
+        <!-- ═══ PHILOSOPHY ═══ -->
+        <div class="pull-quote fade-in">
+            "The best AI creative work doesn't look like AI. It looks like imagination brought to life with extraordinary precision."
+        </div>
+
+        <section class="section">
+            <div class="section-inner fade-in">
+                <div class="eyebrow">Human + Machine</div>
+                <div class="line-accent"></div>
+                <h2>Technology Serves the Vision</h2>
+                <p>We never lead with the technology. We lead with the creative vision, the brand strategy, the story that needs to be told. AI is the instrument that lets us realize that vision at a level of ambition, speed and scale that wasn't previously possible.</p>
+                <p>Every AI-generated asset is reviewed, refined and art-directed by experienced creative professionals. The result is work that is both technically remarkable and creatively purposeful.</p>
+            </div>
+        </section>
+
+        <!-- ═══ CTA ═══ -->
+        <section class="cta-section fade-in">
+            <div class="eyebrow">Ready to Explore?</div>
+            <div class="divider-center"></div>
+            <h2>Start an AI Creative Project</h2>
+            <p>Whether you have a specific production challenge or want to explore what AI creative production can do for your brand, we'd love to talk about what's possible.</p>
+            <a href="connect.html?from=studios-ai" class="btn-primary">Start a Conversation</a>
+        </section>
+
+        <div class="back-section fade-in">
+            <a href="studios.html" class="back-link"><span>&larr;</span> Back to Studios</a>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-wordmark">
+            <span class="footer-mark">S</span><span class="footer-divider"></span>
+            <span class="footer-text"><span class="footer-name">SOLANKI</span><span class="footer-co">CO</span></span>
+        </div>
+        <div class="footer-rule"></div>
+        <div class="footer-socials">
+            <a href="https://instagram.com/solanki.co" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.17.054 1.97.24 2.43.403a4.08 4.08 0 011.47.957c.453.453.757.91.957 1.47.163.46.35 1.26.403 2.43.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.054 1.17-.24 1.97-.403 2.43a4.08 4.08 0 01-.957 1.47 4.08 4.08 0 01-1.47.957c-.46.163-1.26.35-2.43.403-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.17-.054-1.97-.24-2.43-.403a4.08 4.08 0 01-1.47-.957 4.08 4.08 0 01-.957-1.47c-.163-.46-.35-1.26-.403-2.43C2.175 15.584 2.163 15.204 2.163 12s.012-3.584.07-4.85c.054-1.17.24-1.97.403-2.43a4.08 4.08 0 01.957-1.47A4.08 4.08 0 015.063 2.3c.46-.163 1.26-.35 2.43-.403C8.759 1.84 9.139 1.827 12 1.827zM12 0C8.741 0 8.333.014 7.053.072 5.775.13 4.903.333 4.14.63a5.876 5.876 0 00-2.126 1.384A5.876 5.876 0 00.63 4.14C.333 4.903.13 5.775.072 7.053.014 8.333 0 8.741 0 12s.014 3.667.072 4.947c.058 1.278.261 2.15.558 2.913a5.876 5.876 0 001.384 2.126A5.876 5.876 0 004.14 23.37c.763.297 1.635.5 2.913.558C8.333 23.986 8.741 24 12 24s3.667-.014 4.947-.072c1.278-.058 2.15-.261 2.913-.558a5.876 5.876 0 002.126-1.384 5.876 5.876 0 001.384-2.126c.297-.763.5-1.635.558-2.913C23.986 15.667 24 15.259 24 12s-.014-3.667-.072-4.947c-.058-1.278-.261-2.15-.558-2.913a5.876 5.876 0 00-1.384-2.126A5.876 5.876 0 0019.86.63C19.097.333 18.225.13 16.947.072 15.667.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+            <a href="https://x.com/solanki" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        </div>
+        <p class="footer-copy">&copy; 2026 Solanki Co</p>
+        <div class="footer-links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
+    </footer>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const mobileNav = document.getElementById('mobileNav');
+        hamburger.addEventListener('click', () => { hamburger.classList.toggle('active'); hamburger.setAttribute('aria-expanded', hamburger.classList.contains('active')); mobileNav.classList.toggle('active'); });
+        mobileNav.querySelectorAll('a').forEach(link => { link.addEventListener('click', () => { hamburger.classList.remove('active'); mobileNav.classList.remove('active'); }); });
+        window.addEventListener('scroll', () => { document.querySelector('header').classList.toggle('scrolled', window.scrollY > 10); });
+        const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } }); }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
