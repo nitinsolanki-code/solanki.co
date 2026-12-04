@@ -148,6 +148,9 @@
             .header-right { display: none; }
             .portfolio-grid { grid-template-columns: repeat(3, 1fr); }
         }
+        .portfolio-disclaimer { grid-column: 1 / -1; text-align: center; padding: 1.5rem 2rem; background: var(--bg-card); border-radius: 12px; margin-bottom: 1rem; }
+        .portfolio-disclaimer p { font-size: 0.85rem; color: var(--text-mid); font-style: italic; margin: 0; line-height: 1.6; }
+        .project-classification { display: inline-block; font-family: 'Inter', sans-serif; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-mid); background: var(--bg-card); padding: 0.3rem 0.8rem; border-radius: 20px; margin-bottom: 0.5rem; }
         @media (prefers-reduced-motion: reduce) {
             .fade-in { opacity: 1; transform: none; transition: none; }
             .pillar-hero-content { animation: none; }
@@ -203,7 +206,7 @@
                     <div class="lockup-entity">STUDIOS</div>
                 </div>
                 <h1 class="hero-headline">Selected Work</h1>
-                <p class="hero-sub">A curated collection of creative projects across film, branding, photography, animation, AI production and digital experiences.</p>
+                <p class="hero-sub">Creative concepts, original work and capability demonstrations across film, branding, photography, AI production and digital experiences.</p>
             </div>
         </section>
 
@@ -220,52 +223,43 @@
 
         <!-- ═══ PORTFOLIO GRID ═══ -->
         <div class="portfolio-grid fade-in">
+            <div class="portfolio-disclaimer">
+                <p>The work below represents a combination of creative concepts, internal originals and capability demonstrations. Client work is presented with permission or under NDA-compliant descriptions.</p>
+            </div>
             <div class="project-card" data-discipline="film">
                 <div class="project-card-image"><span class="project-card-label">Film Production</span></div>
                 <div class="project-card-info">
-                    <div class="project-card-title">Luxury Resort Film</div>
+                    <span class="project-classification">Creative Concept</span>
+                    <div class="project-card-title">Cinematic Brand Film</div>
                     <div class="project-card-discipline">Film &amp; Cinematic Production</div>
-                    <p class="project-card-desc">Cinematic brand film capturing the essence of a luxury Caribbean resort through aerial cinematography and intimate storytelling.</p>
+                    <p class="project-card-desc">Concept for a cinematic brand film exploring luxury hospitality through aerial cinematography and intimate storytelling.</p>
                 </div>
             </div>
             <div class="project-card" data-discipline="branding">
                 <div class="project-card-image"><span class="project-card-label">Brand Identity</span></div>
                 <div class="project-card-info">
-                    <div class="project-card-title">Tech Brand Identity</div>
+                    <span class="project-classification">Capability Demo</span>
+                    <div class="project-card-title">Visual Identity System</div>
                     <div class="project-card-discipline">Branding &amp; Visual Identity</div>
-                    <p class="project-card-desc">Complete visual identity system for a next-generation technology company, from logo design to brand guidelines and digital assets.</p>
-                </div>
-            </div>
-            <div class="project-card" data-discipline="photography">
-                <div class="project-card-image"><span class="project-card-label">Photography</span></div>
-                <div class="project-card-info">
-                    <div class="project-card-title">Architectural Photography</div>
-                    <div class="project-card-discipline">Photography &amp; Visual Arts</div>
-                    <p class="project-card-desc">Editorial photography series showcasing modern architectural design and the interplay of light, space and materiality.</p>
+                    <p class="project-card-desc">A demonstration of our approach to complete visual identity systems — from logo design and brand guidelines to digital asset libraries.</p>
                 </div>
             </div>
             <div class="project-card" data-discipline="ai">
                 <div class="project-card-image"><span class="project-card-label">AI Creative</span></div>
                 <div class="project-card-info">
-                    <div class="project-card-title">AI Character Series</div>
+                    <span class="project-classification">Original</span>
+                    <div class="project-card-title">AI Character Exploration</div>
                     <div class="project-card-discipline">AI Creative Production</div>
-                    <p class="project-card-desc">Original AI-generated character designs and animated sequences for an entertainment brand's digital storytelling platform.</p>
+                    <p class="project-card-desc">Original AI-generated character designs exploring the possibilities of synthetic storytelling and digital entertainment.</p>
                 </div>
             </div>
-            <div class="project-card" data-discipline="digital">
-                <div class="project-card-image"><span class="project-card-label">Digital Experience</span></div>
+            <div class="project-card" data-discipline="photography">
+                <div class="project-card-image"><span class="project-card-label">Photography</span></div>
                 <div class="project-card-info">
-                    <div class="project-card-title">Digital Brand Experience</div>
-                    <div class="project-card-discipline">Digital Brand Experiences</div>
-                    <p class="project-card-desc">Immersive website and digital campaign for a luxury lifestyle brand, blending editorial design with interactive storytelling.</p>
-                </div>
-            </div>
-            <div class="project-card" data-discipline="animation">
-                <div class="project-card-image"><span class="project-card-label">Animation</span></div>
-                <div class="project-card-info">
-                    <div class="project-card-title">Animation Campaign</div>
-                    <div class="project-card-discipline">Animation &amp; Motion Design</div>
-                    <p class="project-card-desc">Animated brand campaign with original character design, motion graphics and multi-platform content for social and broadcast.</p>
+                    <span class="project-classification">Creative Concept</span>
+                    <div class="project-card-title">Architectural Visual Series</div>
+                    <div class="project-card-discipline">Photography &amp; Visual Arts</div>
+                    <p class="project-card-desc">Editorial photography series exploring modern architectural design and the interplay of light, space and materiality.</p>
                 </div>
             </div>
         </div>
