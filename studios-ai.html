@@ -66,8 +66,13 @@
         .container { max-width: 1200px; margin: 0 auto; }
 
         /* ── Hero ── */
-        .pillar-hero { min-height: 60vh; display: flex; align-items: center; justify-content: center; padding: 120px 2rem 80px; text-align: center; }
-        .pillar-hero-content { max-width: 700px; animation: heroFade 1.2s ease 0.3s backwards; }
+        .pillar-hero { min-height: 70vh; display: flex; align-items: center; justify-content: center; padding: 120px 2rem 80px; text-align: center; position: relative; background: url('https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1920&h=1080&fit=crop&q=80') center/cover no-repeat; }
+        .pillar-hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(26,28,30,0.6) 0%, rgba(26,28,30,0.75) 100%); z-index: 1; }
+        .pillar-hero-content { max-width: 700px; animation: heroFade 1.2s ease 0.3s backwards; position: relative; z-index: 2; }
+        .pillar-hero .lockup-parent { color: rgba(252,250,247,0.7); }
+        .pillar-hero .lockup-entity { color: var(--text-on-dark); }
+        .pillar-hero .hero-headline { color: var(--text-on-dark); }
+        .pillar-hero .hero-sub { color: var(--text-mid-on-dark); }
         .pillar-lockup { margin-bottom: 2rem; }
         .pillar-lockup .lockup-parent { font-family: 'Inter', sans-serif; font-size: 0.62rem; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: var(--text-mid); margin-bottom: 8px; }
         .pillar-lockup .lockup-entity { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(2.8rem, 7vw, 5rem); font-weight: 300; letter-spacing: clamp(6px, 1.5vw, 14px); color: var(--text); line-height: 1.15; }
@@ -81,8 +86,11 @@
         .ai-capabilities h2 { color: var(--text-on-dark); font-size: clamp(1.8rem, 4vw, 2.8rem); }
         .ai-capabilities p { color: var(--text-mid-on-dark); }
         .ai-grid { display: grid; grid-template-columns: 1fr; gap: 1px; margin-top: 3rem; background: rgba(212, 196, 176, 0.15); }
-        .ai-tile { background: var(--bg-dark); padding: 2.5rem; transition: all 0.4s; }
+        .ai-tile { background: var(--bg-dark); padding: 2.5rem; transition: all 0.4s; position: relative; overflow: hidden; }
         .ai-tile:hover { background: rgba(252, 250, 247, 0.04); }
+        .ai-tile-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+        .ai-tile:hover .ai-tile-img { opacity: 0.1; }
+        .ai-tile-num, .ai-tile h3, .ai-tile p { position: relative; z-index: 2; }
         .ai-tile-num { font-family: 'Inter', sans-serif; font-size: 0.65rem; font-weight: 500; letter-spacing: 2px; color: var(--accent); margin-bottom: 1rem; }
         .ai-tile h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.3rem; font-weight: 400; color: var(--text-on-dark); margin-bottom: 0.5rem; }
         .ai-tile p { font-size: 0.92rem; line-height: 1.6; color: var(--text-mid-on-dark); font-weight: 300; margin: 0; }
@@ -95,9 +103,24 @@
 
         /* ── Visual Demo ── */
         .demo-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin-top: 3rem; max-width: 1000px; margin-left: auto; margin-right: auto; }
-        .demo-card { aspect-ratio: 16 / 9; background: linear-gradient(135deg, var(--bg-card), var(--accent)); display: flex; align-items: center; justify-content: center; transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+        .demo-card { aspect-ratio: 16 / 9; background: linear-gradient(135deg, var(--bg-card), var(--accent)); display: flex; align-items: center; justify-content: center; transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); overflow: hidden; position: relative; }
         .demo-card:hover { transform: scale(1.02); }
-        .demo-card span { font-family: 'Inter', sans-serif; font-size: 0.72rem; font-weight: 400; letter-spacing: 2.5px; text-transform: uppercase; color: var(--text-mid); }
+        .demo-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        .demo-card:hover img { transform: scale(1.05); }
+        .demo-card-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, rgba(26,28,30,0.55) 100%); z-index: 1; }
+        .demo-card span { font-family: 'Inter', sans-serif; font-size: 0.72rem; font-weight: 400; letter-spacing: 2.5px; text-transform: uppercase; color: var(--text-on-dark); position: relative; z-index: 2; text-shadow: 0 1px 4px rgba(0,0,0,0.4); }
+
+        /* ── Cinematic Interstitial ── */
+        .cinematic-break { position: relative; min-height: 340px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 80px 2rem; overflow: hidden; }
+        .cinematic-break img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .cinematic-break::before { content: ''; position: absolute; inset: 0; background: rgba(26,28,30,0.7); z-index: 1; }
+        .cinematic-break blockquote { position: relative; z-index: 2; font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 400; font-style: italic; color: var(--text-on-dark); line-height: 1.6; max-width: 640px; }
+        .cinematic-break .break-eyebrow { position: relative; z-index: 2; font-family: 'Inter', sans-serif; font-size: 0.65rem; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 1.5rem; }
+
+        /* ── Responsible AI background ── */
+        .responsible-ai { position: relative; overflow: hidden; }
+        .responsible-ai-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.06; }
+        .responsible-ai > .section-inner { position: relative; z-index: 2; }
 
         /* ── Philosophy ── */
         .pull-quote { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.3rem, 2.8vw, 1.7rem); font-weight: 400; font-style: italic; color: var(--text); line-height: 1.6; text-align: center; max-width: 640px; margin: 0 auto; padding: 80px 2rem; }
@@ -223,31 +246,37 @@
             <div class="container">
                 <div class="ai-grid fade-in">
                     <div class="ai-tile">
+                        <img class="ai-tile-img" src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800&h=600&fit=crop&q=80" alt="" loading="lazy" aria-hidden="true">
                         <div class="ai-tile-num">01</div>
                         <h3>AI Cinematic Production</h3>
                         <p>Brand films, commercials and visual storytelling created with AI-powered production techniques that deliver cinematic quality without conventional production constraints.</p>
                     </div>
                     <div class="ai-tile">
+                        <img class="ai-tile-img" src="https://images.unsplash.com/photo-1535378917042-10a22c95931a?w=800&h=600&fit=crop&q=80" alt="" loading="lazy" aria-hidden="true">
                         <div class="ai-tile-num">02</div>
                         <h3>Virtual Characters &amp; Digital Spokespersons</h3>
                         <p>Custom AI-generated characters for brand representation, training, storytelling and multilingual communication across markets.</p>
                     </div>
                     <div class="ai-tile">
+                        <img class="ai-tile-img" src="https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?w=800&h=600&fit=crop&q=80" alt="" loading="lazy" aria-hidden="true">
                         <div class="ai-tile-num">03</div>
                         <h3>Generative Visual Design</h3>
                         <p>AI-generated imagery, product visualizations, marketing assets and creative concepts at a speed and scale that transforms campaign production.</p>
                     </div>
                     <div class="ai-tile">
+                        <img class="ai-tile-img" src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&h=600&fit=crop&q=80" alt="" loading="lazy" aria-hidden="true">
                         <div class="ai-tile-num">04</div>
                         <h3>Synthetic Environments</h3>
                         <p>Virtual worlds, immersive backgrounds, architectural visualization and experiential scenes without physical production or location shoots.</p>
                     </div>
                     <div class="ai-tile">
+                        <img class="ai-tile-img" src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=800&h=600&fit=crop&q=80" alt="" loading="lazy" aria-hidden="true">
                         <div class="ai-tile-num">05</div>
                         <h3>AI-Enhanced Photography</h3>
                         <p>Creative post-production, compositing, scene extension, background replacement and artistic manipulation that elevates photographic assets.</p>
                     </div>
                     <div class="ai-tile">
+                        <img class="ai-tile-img" src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&h=600&fit=crop&q=80" alt="" loading="lazy" aria-hidden="true">
                         <div class="ai-tile-num">06</div>
                         <h3>Rapid Creative Prototyping</h3>
                         <p>Fast concept visualization, storyboard generation, mood exploration and creative direction testing before committing to full production.</p>
@@ -286,6 +315,15 @@
             </div>
         </section>
 
+        <!-- ═══ CINEMATIC BREAK ═══ -->
+        <div class="cinematic-break">
+            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1600&h=600&fit=crop&q=80" alt="" loading="lazy" aria-hidden="true">
+            <div>
+                <div class="break-eyebrow">The Next Frontier</div>
+                <blockquote>The future of creative production is not about choosing between human artistry and artificial intelligence. It is about what becomes possible when they work together.</blockquote>
+            </div>
+        </div>
+
         <!-- ═══ VISUAL DEMOS ═══ -->
         <section class="section alt">
             <div class="section-inner fade-in" style="text-align:center;">
@@ -294,9 +332,21 @@
                 <h2>AI Creative Production</h2>
             </div>
             <div class="demo-grid fade-in">
-                <div class="demo-card"><span>AI Film</span></div>
-                <div class="demo-card"><span>Virtual Character</span></div>
-                <div class="demo-card"><span>Generative Design</span></div>
+                <div class="demo-card">
+                    <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=800&h=450&fit=crop&q=80" alt="AI Film production" loading="lazy">
+                    <div class="demo-card-overlay"></div>
+                    <span>AI Film</span>
+                </div>
+                <div class="demo-card">
+                    <img src="https://images.unsplash.com/photo-1535378917042-10a22c95931a?w=800&h=450&fit=crop&q=80" alt="Virtual character" loading="lazy">
+                    <div class="demo-card-overlay"></div>
+                    <span>Virtual Character</span>
+                </div>
+                <div class="demo-card">
+                    <img src="https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?w=800&h=450&fit=crop&q=80" alt="Generative design" loading="lazy">
+                    <div class="demo-card-overlay"></div>
+                    <span>Generative Design</span>
+                </div>
             </div>
         </section>
 
@@ -316,7 +366,8 @@
         </section>
 
         <!-- ═══ RESPONSIBLE AI ═══ -->
-        <section class="section alt">
+        <section class="section alt responsible-ai">
+            <img class="responsible-ai-bg" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1600&h=900&fit=crop&q=80" alt="" loading="lazy" aria-hidden="true">
             <div class="section-inner fade-in">
                 <div class="eyebrow">Our Commitment</div>
                 <div class="line-accent"></div>
