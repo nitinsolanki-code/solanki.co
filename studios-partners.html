@@ -3,16 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mora Sol Studios | Partnerships | Solanki Co</title>
-    <meta name="description" content="Great stories are never made alone. Explore how Mora Sol Studios partners with brands through project partnerships, retained studio relationships and embedded creative teams.">
-    <meta name="keywords" content="creative partnerships, brand collaboration, studio partnership, retained creative studio, embedded creative team, creative production partner">
+    <title>Mora Sol Studios | Creative Partnerships | Solanki Co</title>
+    <meta name="description" content="White-label creative production, agency partnerships and enterprise solutions from Mora Sol Studios.">
     <link rel="canonical" href="https://solanki.co/studios-partners.html">
-    <meta property="og:title" content="Mora Sol Studios — Partnerships">
-    <meta property="og:description" content="Great stories are never made alone. Explore how Mora Sol Studios partners with brands through project partnerships, retained studio relationships and embedded creative teams.">
+    <meta property="og:title" content="Mora Sol Studios — Great Stories Are Rarely Told Alone">
+    <meta property="og:description" content="We partner with agencies, enterprises and strategic organizations who need premium creative production.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://solanki.co/studios-partners.html">
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:site" content="@solanki">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>S</text></svg>">
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
     <style>
@@ -21,16 +18,12 @@
         html { scroll-behavior: smooth; }
         body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); font-size: 17px; font-weight: 400; line-height: 1.7; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
         h1, h2, h3, h4 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; line-height: 1.25; }
-
-        /* ── Header ── */
         header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 18px 20px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; background: rgba(252, 250, 247, 0.95); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
         .logo { font-family: 'Inter', sans-serif; font-size: 0.68rem; font-weight: 400; letter-spacing: 2.5px; text-transform: uppercase; color: var(--text); text-decoration: none; white-space: nowrap; }
         .logo span { font-weight: 500; }
         .header-connect { font-family: 'Inter', sans-serif; font-size: 0.68rem; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text); text-decoration: none; justify-self: end; }
         .hamburger { display: none; background: none; border: none; cursor: pointer; padding: 4px; justify-self: end; }
         .hamburger svg { width: 20px; height: 20px; stroke: var(--text); stroke-width: 1.5; }
-
-        /* ── Full-screen Nav ── */
         .nav-overlay { position: fixed; inset: 0; background: var(--bg); z-index: 2000; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
         .nav-overlay.active { opacity: 1; pointer-events: auto; }
         .nav-close { position: absolute; top: 18px; right: 20px; background: none; border: none; cursor: pointer; padding: 4px; }
@@ -38,284 +31,55 @@
         .nav-links { list-style: none; text-align: center; display: flex; flex-direction: column; gap: 0; }
         .nav-links li a { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 2.4rem; font-weight: 300; color: var(--text); text-decoration: none; display: block; padding: 10px 0; transition: color 0.3s ease; }
         .nav-links li a:hover { color: var(--accent); }
-
-        /* ── Sub Navigation ── */
         .sub-nav { background: var(--bg); border-bottom: 1px solid rgba(26, 28, 30, 0.08); padding: 0 20px; position: fixed; top: 56px; left: 0; right: 0; z-index: 999; }
         .sub-nav-inner { max-width: 1100px; margin: 0 auto; display: flex; gap: 2rem; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
         .sub-nav-inner::-webkit-scrollbar { display: none; }
         .sub-nav a { font-family: 'Inter', sans-serif; font-size: 0.68rem; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-mid); text-decoration: none; padding: 14px 0; white-space: nowrap; border-bottom: 1px solid transparent; transition: all 0.3s ease; }
         .sub-nav a:hover, .sub-nav a.active { color: var(--text); border-bottom-color: var(--text); }
-
-        /* ── Buttons ── */
-        .btn-primary { display: inline-block; font-family: 'Inter', sans-serif; font-size: 0.68rem; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; color: var(--bg); background: var(--text); text-decoration: none; padding: 14px 32px; border: 1px solid var(--text); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
-        .btn-primary:hover { background: transparent; color: var(--text); }
         .btn-primary-dark { display: inline-block; font-family: 'Inter', sans-serif; font-size: 0.68rem; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; color: var(--bg-dark); background: var(--text-on-dark); text-decoration: none; padding: 14px 32px; border: 1px solid var(--text-on-dark); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
         .btn-primary-dark:hover { background: transparent; color: var(--text-on-dark); }
-
-        /* ── Section Label ── */
         .section-label { font-family: 'Inter', sans-serif; font-size: 0.68rem; font-weight: 400; letter-spacing: 2.5px; text-transform: uppercase; color: var(--text-mid); margin-bottom: 1.5rem; }
         .section-label-dark { color: var(--text-mid-on-dark); }
 
-        /* ── Link Style ── */
-        .section-link { font-family: 'Inter', sans-serif; font-size: 0.68rem; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text); text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 2px; transition: border-color 0.3s ease; }
-        .section-link:hover { border-bottom-color: var(--text); }
+        .hero { padding: 180px 20px 100px; background: var(--bg); }
+        .hero-inner { max-width: 900px; margin: 0 auto; }
+        .hero h1 { font-size: clamp(2.6rem, 5vw, 4.2rem); font-weight: 300; color: var(--text); line-height: 1.15; margin-bottom: 2rem; }
+        .hero-sub { font-size: 17px; color: var(--text-mid); line-height: 1.8; max-width: 600px; }
 
-        /* ════════════════════════════════════════
-           SECTION 1: HERO
-           ════════════════════════════════════════ */
-        .hero {
-            position: relative;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            padding: 0 20px 80px;
-            overflow: hidden;
-        }
-        .hero-bg {
-            position: absolute;
-            inset: 0;
-            z-index: 0;
-        }
-        .hero-bg img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center 30%;
-        }
-        .hero-bg::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(
-                to bottom,
-                rgba(26, 28, 30, 0.2) 0%,
-                rgba(26, 28, 30, 0.15) 40%,
-                rgba(26, 28, 30, 0.5) 70%,
-                rgba(26, 28, 30, 0.8) 100%
-            );
-        }
-        .hero-content {
-            position: relative;
-            z-index: 1;
-            max-width: 900px;
-        }
-        .hero-studio-label {
-            font-family: 'Inter', sans-serif;
-            font-size: 0.68rem;
-            font-weight: 400;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: rgba(252, 250, 247, 0.7);
-            margin-bottom: 1.5rem;
-        }
-        .hero h1 {
-            font-size: clamp(2.8rem, 6vw, 5rem);
-            font-weight: 300;
-            color: var(--text-on-dark);
-            line-height: 1.15;
-            margin-bottom: 1.2rem;
-        }
-        .hero-subtext {
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            font-size: clamp(1.1rem, 1.8vw, 1.3rem);
-            font-weight: 400;
-            font-style: italic;
-            color: rgba(252, 250, 247, 0.75);
-            line-height: 1.6;
-            max-width: 580px;
-        }
-        .scroll-indicator {
-            position: absolute;
-            bottom: 28px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 8px;
-        }
-        .scroll-indicator span {
-            display: block;
-            width: 1px;
-            height: 32px;
-            background: rgba(252, 250, 247, 0.4);
-            animation: scrollPulse 2s ease-in-out infinite;
-        }
-        @keyframes scrollPulse {
-            0%, 100% { opacity: 0.3; transform: scaleY(0.6); transform-origin: top; }
-            50% { opacity: 1; transform: scaleY(1); transform-origin: top; }
-        }
+        .premise { padding: 0 20px 120px; background: var(--bg); }
+        .premise-inner { max-width: 900px; margin: 0 auto; }
+        .premise-text { font-size: 1.15rem; color: var(--text); line-height: 1.85; max-width: 680px; font-weight: 300; }
+        .premise-divider { width: 100%; height: 1px; background: var(--accent); margin-top: 4rem; }
 
-        /* ════════════════════════════════════════
-           SECTION 2: COLLABORATION PHILOSOPHY
-           ════════════════════════════════════════ */
-        .collab-philosophy {
-            padding: 120px 20px;
-            background: var(--bg);
-        }
-        .collab-philosophy-inner {
-            max-width: 900px;
-            margin: 0 auto;
-        }
-        .collab-philosophy h2 {
-            font-size: clamp(2rem, 4vw, 3.2rem);
-            font-weight: 300;
-            color: var(--text);
-            margin-bottom: 2.5rem;
-            line-height: 1.2;
-            max-width: 600px;
-        }
-        .collab-philosophy-body p {
-            font-size: 17px;
-            color: var(--text-mid);
-            line-height: 1.8;
-            margin-bottom: 1.5rem;
-            max-width: 640px;
-        }
+        .models { background: var(--bg-dark); padding: 100px 20px; }
+        .models-inner { max-width: 900px; margin: 0 auto; }
+        .models h2 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 300; color: var(--text-on-dark); margin-bottom: 4rem; }
+        .model-item { padding-bottom: 3rem; margin-bottom: 3rem; border-bottom: 1px solid rgba(216, 211, 206, 0.12); }
+        .model-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .model-item h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 400; color: var(--text-on-dark); margin-bottom: 1rem; }
+        .model-item p { font-size: 17px; color: var(--text-mid-on-dark); line-height: 1.8; max-width: 600px; }
 
-        /* ════════════════════════════════════════
-           SECTION 3: WAYS WE PARTNER
-           ════════════════════════════════════════ */
-        .ways {
-            background: var(--bg-dark);
-            padding: 100px 20px 80px;
-        }
-        .ways-header {
-            max-width: 1100px;
-            margin: 0 auto 4rem;
-        }
-        .ways h2 {
-            font-size: clamp(2rem, 4vw, 3.2rem);
-            font-weight: 300;
-            color: var(--text-on-dark);
-        }
-        .ways-panels {
-            max-width: 1100px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            gap: 3rem;
-        }
-        .ways-panel {
-            position: relative;
-            height: clamp(400px, 55vh, 650px);
-            overflow: hidden;
-        }
-        .ways-panel img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .ways-panel:hover img {
-            transform: scale(1.03);
-        }
-        .ways-panel-overlay {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            padding: 3rem 2.5rem 2.5rem;
-            background: linear-gradient(
-                to top,
-                rgba(26, 28, 30, 0.85) 0%,
-                rgba(26, 28, 30, 0.5) 60%,
-                transparent 100%
-            );
-        }
-        .ways-panel-hook {
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            font-size: clamp(1.2rem, 2vw, 1.5rem);
-            font-weight: 400;
-            font-style: italic;
-            color: var(--text-on-dark);
-            line-height: 1.4;
-            max-width: 560px;
-            margin-bottom: 0.8rem;
-        }
-        .ways-panel-label {
-            font-family: 'Inter', sans-serif;
-            font-size: 0.68rem;
-            font-weight: 400;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: var(--text-mid-on-dark);
-        }
+        .capabilities { padding: 120px 20px; background: var(--bg); }
+        .capabilities-inner { max-width: 900px; margin: 0 auto; }
+        .capabilities h2 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 300; color: var(--text); margin-bottom: 3rem; line-height: 1.2; }
+        .capabilities-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; }
+        .capability-tag { font-family: 'Inter', sans-serif; font-size: 0.82rem; font-weight: 400; letter-spacing: 0.5px; color: var(--text); padding: 1.2rem 0; border-bottom: 1px solid rgba(26, 28, 30, 0.08); }
+        .capability-tag:nth-child(odd) { padding-right: 2rem; border-right: 1px solid rgba(26, 28, 30, 0.08); }
+        .capability-tag:nth-child(even) { padding-left: 2rem; }
+        .capabilities-note { font-size: 15px; color: var(--text-mid); line-height: 1.7; margin-top: 3rem; max-width: 600px; }
 
-        /* ════════════════════════════════════════
-           SECTION 4: WHAT TO EXPECT
-           ════════════════════════════════════════ */
-        .expect {
-            padding: 120px 20px;
-            background: var(--bg);
-        }
-        .expect-inner {
-            max-width: 900px;
-            margin: 0 auto;
-        }
-        .expect h2 {
-            font-size: clamp(2rem, 4vw, 3.2rem);
-            font-weight: 300;
-            color: var(--text);
-            margin-bottom: 4rem;
-            line-height: 1.2;
-        }
-        .expect-items {
-            display: flex;
-            flex-direction: column;
-            gap: 0;
-        }
-        .expect-item {
-            padding: 2.5rem 0;
-            border-top: 1px solid var(--accent);
-        }
-        .expect-item:last-child {
-            border-bottom: 1px solid var(--accent);
-        }
-        .expect-question {
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            font-size: clamp(1.3rem, 2vw, 1.6rem);
-            font-weight: 400;
-            font-style: italic;
-            color: var(--text);
-            line-height: 1.4;
-            margin-bottom: 1rem;
-        }
-        .expect-answer {
-            font-size: 16px;
-            color: var(--text-mid);
-            line-height: 1.7;
-            max-width: 600px;
-        }
+        .trust { padding: 0 20px 120px; background: var(--bg); }
+        .trust-inner { max-width: 900px; margin: 0 auto; }
+        .trust-quote { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 400; font-style: italic; color: var(--text); line-height: 1.4; max-width: 600px; padding-bottom: 4rem; margin-bottom: 3rem; border-bottom: 1px solid var(--accent); }
+        .trust-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; }
+        .trust-point h4 { font-family: 'Inter', sans-serif; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.5px; color: var(--text); margin-bottom: 0.8rem; }
+        .trust-point p { font-size: 15px; color: var(--text-mid); line-height: 1.7; }
 
-        /* ════════════════════════════════════════
-           SECTION 5: THE INVITATION
-           ════════════════════════════════════════ */
-        .invitation {
-            background: var(--bg-dark);
-            padding: 120px 20px;
-            text-align: center;
-        }
-        .invitation-inner {
-            max-width: 700px;
-            margin: 0 auto;
-        }
-        .invitation h2 {
-            font-size: clamp(2.4rem, 5vw, 3.8rem);
-            font-weight: 300;
-            color: var(--text-on-dark);
-            margin-bottom: 1.5rem;
-        }
-        .invitation-sub {
-            font-size: 17px;
-            color: var(--text-mid-on-dark);
-            line-height: 1.8;
-            margin-bottom: 3rem;
-        }
+        .invitation { background: var(--bg-dark); padding: 120px 20px; text-align: center; }
+        .invitation-inner { max-width: 700px; margin: 0 auto; }
+        .invitation h2 { font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 300; color: var(--text-on-dark); margin-bottom: 1.5rem; }
+        .invitation-sub { font-size: 17px; color: var(--text-mid-on-dark); line-height: 1.8; margin-bottom: 3rem; }
 
-        /* ── Footer ── */
         footer { padding: 60px 20px 40px; background: var(--bg); }
         .footer-inner { max-width: 1100px; margin: 0 auto; }
         .footer-back { display: inline-block; font-family: 'Inter', sans-serif; font-size: 0.68rem; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-mid); text-decoration: none; margin-bottom: 3rem; transition: color 0.3s ease; }
@@ -330,46 +94,35 @@
         .footer-right a { font-family: 'Inter', sans-serif; font-size: 0.68rem; color: var(--text-mid); text-decoration: none; letter-spacing: 0.5px; transition: color 0.3s ease; }
         .footer-right a:hover { color: var(--text); }
 
-        /* ── Responsive ── */
         @media (max-width: 768px) {
             .hamburger { display: block; }
             .header-connect { display: none; }
             header { grid-template-columns: auto 1fr auto; }
-
-            .hero { padding: 0 20px 60px; }
-            .hero h1 { font-size: 2.6rem; }
-
-            .collab-philosophy { padding: 80px 20px; }
-
-            .ways { padding: 80px 20px 60px; }
-            .ways-panel { height: 350px; }
-            .ways-panel-overlay { padding: 2rem 1.5rem 1.5rem; }
-
-            .expect { padding: 80px 20px; }
-
+            .hero { padding: 150px 20px 80px; }
+            .hero h1 { font-size: 2.4rem; }
+            .premise { padding: 0 20px 80px; }
+            .models { padding: 80px 20px; }
+            .capabilities { padding: 80px 20px; }
+            .capabilities-grid { grid-template-columns: 1fr; }
+            .capability-tag:nth-child(odd) { padding-right: 0; border-right: none; }
+            .capability-tag:nth-child(even) { padding-left: 0; }
+            .trust { padding: 0 20px 80px; }
+            .trust-points { grid-template-columns: 1fr; gap: 2rem; }
             .invitation { padding: 80px 20px; }
-
             .sub-nav { top: 54px; }
             .sub-nav-inner { gap: 1.2rem; }
-
             .footer-bottom { flex-direction: column; align-items: flex-start; }
         }
         @media (max-width: 480px) {
-            .hero h1 { font-size: 2.2rem; }
-            .collab-philosophy h2, .ways h2, .expect h2 { font-size: 1.8rem; }
+            .hero h1 { font-size: 2rem; }
+            .models h2, .capabilities h2 { font-size: 1.8rem; }
             .invitation h2 { font-size: 2rem; }
-            .ways-panel { height: 300px; }
-            .ways-panel-hook { font-size: 1.1rem; }
-            .expect-question { font-size: 1.2rem; }
+            .trust-quote { font-size: 1.4rem; }
         }
-        @media (min-width: 769px) {
-            .hamburger { display: none; }
-        }
+        @media (min-width: 769px) { .hamburger { display: none; } }
     </style>
 </head>
 <body>
-
-    <!-- ── Header ── -->
     <header>
         <a href="https://solanki.co/index.html" class="logo"><span>S</span> SOLANKI CO</a>
         <div></div>
@@ -378,8 +131,6 @@
             <svg viewBox="0 0 24 24" fill="none"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
         </button>
     </header>
-
-    <!-- ── Full-screen Nav ── -->
     <nav class="nav-overlay">
         <button class="nav-close" onclick="this.parentElement.classList.remove('active')" aria-label="Close">
             <svg viewBox="0 0 24 24" fill="none"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
@@ -394,8 +145,6 @@
             <li><a href="https://solanki.co/connect.html" onclick="this.closest('.nav-overlay').classList.remove('active')">Connect</a></li>
         </ul>
     </nav>
-
-    <!-- ── Sub Navigation ── -->
     <div class="sub-nav">
         <div class="sub-nav-inner">
             <a href="https://solanki.co/studios.html">Overview</a>
@@ -405,115 +154,88 @@
             <a href="https://solanki.co/studios-originals.html">Originals</a>
         </div>
     </div>
-
     <main>
-
-        <!-- ════════════════════════════════════════
-             SECTION 1: HERO
-             ════════════════════════════════════════ -->
         <section class="hero">
-            <div class="hero-bg">
-                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1920&h=1080&fit=crop&q=80" alt="Creative collaboration and partnership" loading="eager">
-            </div>
-            <div class="hero-content">
-                <p class="hero-studio-label">Partnerships</p>
-                <h1>Great stories are never made alone.</h1>
-                <p class="hero-subtext">The best creative work happens when trust, vision and craft come together.</p>
-            </div>
-            <div class="scroll-indicator">
-                <span></span>
+            <div class="hero-inner">
+                <p class="section-label">Partnerships</p>
+                <h1>Great stories are rarely told alone.</h1>
+                <p class="hero-sub">We partner with agencies, enterprises and strategic organizations who need premium creative production — delivered under their brand or alongside ours.</p>
             </div>
         </section>
-
-        <!-- ════════════════════════════════════════
-             SECTION 2: COLLABORATION PHILOSOPHY
-             ════════════════════════════════════════ -->
-        <section class="collab-philosophy">
-            <div class="collab-philosophy-inner">
-                <p class="section-label">How We Work</p>
-                <h2>We don't take briefs. We start conversations.</h2>
-                <div class="collab-philosophy-body">
-                    <p>We approach every partnership as a creative collaboration, not a vendor relationship. Every engagement begins with understanding your brand's story, your audience and what success looks like.</p>
-                    <p>There are no cookie-cutter packages. The right scope, the right team, the right process — all of it is shaped by what the work demands.</p>
-                </div>
+        <section class="premise">
+            <div class="premise-inner">
+                <p class="premise-text">Some of the best creative work we've done has been invisible — delivered under another brand's name, behind another agency's presentation, inside another organization's story. That's by design. We believe the work should speak, not the logo on it.</p>
+                <div class="premise-divider"></div>
             </div>
         </section>
-
-        <!-- ════════════════════════════════════════
-             SECTION 3: WAYS WE PARTNER
-             ════════════════════════════════════════ -->
-        <section class="ways">
-            <div class="ways-header">
-                <p class="section-label section-label-dark">Ways We Partner</p>
-                <h2>Every relationship is shaped by the work.</h2>
-            </div>
-            <div class="ways-panels">
-                <div class="ways-panel">
-                    <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=1200&h=800&fit=crop&q=80" alt="Project partnership" loading="lazy">
-                    <div class="ways-panel-overlay">
-                        <p class="ways-panel-hook">A single story, told with everything it deserves.</p>
-                        <p class="ways-panel-label">Project Partnership</p>
+        <section class="models">
+            <div class="models-inner">
+                <p class="section-label section-label-dark">How We Partner</p>
+                <h2>Four ways in.</h2>
+                <div>
+                    <div class="model-item">
+                        <h3>Agency Partnerships</h3>
+                        <p>White-label creative production for marketing agencies, PR firms, digital agencies and consultancies. Your brand, your client, our production capabilities.</p>
                     </div>
-                </div>
-                <div class="ways-panel">
-                    <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1200&h=800&fit=crop&q=80" alt="Retained studio relationship" loading="lazy">
-                    <div class="ways-panel-overlay">
-                        <p class="ways-panel-hook">An ongoing creative relationship. Strategy and production, side by side.</p>
-                        <p class="ways-panel-label">Retained Studio</p>
+                    <div class="model-item">
+                        <h3>Enterprise Solutions</h3>
+                        <p>Strategic creative programs supporting corporate communications, product launches, digital transformation and brand growth.</p>
                     </div>
-                </div>
-                <div class="ways-panel">
-                    <img src="https://images.unsplash.com/photo-1531545514256-b1400bc00f31?w=1200&h=800&fit=crop&q=80" alt="Embedded creative team" loading="lazy">
-                    <div class="ways-panel-overlay">
-                        <p class="ways-panel-hook">Your team's vision, amplified by ours.</p>
-                        <p class="ways-panel-label">Embedded Creative</p>
+                    <div class="model-item">
+                        <h3>Creative Retainers</h3>
+                        <p>An ongoing extension of your marketing team — continuous content, design and multimedia production with dedicated creative leadership.</p>
+                    </div>
+                    <div class="model-item">
+                        <h3>Strategic Partners</h3>
+                        <p>Deep integration with consultancies, venture firms and strategic organizations that need premium creative capabilities alongside their core offerings.</p>
                     </div>
                 </div>
             </div>
         </section>
-
-        <!-- ════════════════════════════════════════
-             SECTION 4: WHAT TO EXPECT
-             ════════════════════════════════════════ -->
-        <section class="expect">
-            <div class="expect-inner">
-                <p class="section-label">What to Expect</p>
-                <h2>Honest answers to the questions that matter.</h2>
-                <div class="expect-items">
-                    <div class="expect-item">
-                        <p class="expect-question">"How do we start?"</p>
-                        <p class="expect-answer">With a conversation. No pitch decks, no proposals. Just an honest dialogue about what you're trying to achieve and whether we're the right studio to help.</p>
+        <section class="capabilities">
+            <div class="capabilities-inner">
+                <p class="section-label">The Capabilities</p>
+                <h2>Everything you need. Nothing you don't.</h2>
+                <div class="capabilities-grid">
+                    <div class="capability-tag">Film & Cinematic Production</div>
+                    <div class="capability-tag">Photography & Visual Arts</div>
+                    <div class="capability-tag">Branding & Identity</div>
+                    <div class="capability-tag">AI Creative Production</div>
+                    <div class="capability-tag">Animation & Motion</div>
+                    <div class="capability-tag">Digital Experiences</div>
+                    <div class="capability-tag">Campaign Execution</div>
+                    <div class="capability-tag">Content Production</div>
+                </div>
+                <p class="capabilities-note">Every engagement is led by dedicated creative leadership and backed by our full production capabilities.</p>
+            </div>
+        </section>
+        <section class="trust">
+            <div class="trust-inner">
+                <p class="trust-quote">Great partnerships don't divide the work. They multiply the possibilities.</p>
+                <div class="trust-points">
+                    <div class="trust-point">
+                        <h4>White-Label Delivery</h4>
+                        <p>Creative assets delivered under your brand. We stay behind the scenes.</p>
                     </div>
-                    <div class="expect-item">
-                        <p class="expect-question">"What does the process look like?"</p>
-                        <p class="expect-answer">Discovery, creative direction, production, refinement. But the real answer is: it depends on the story. We shape the process to fit the work, not the other way around.</p>
+                    <div class="trust-point">
+                        <h4>Confidential by Default</h4>
+                        <p>NDA-protected engagements with appropriate confidentiality safeguards.</p>
                     </div>
-                    <div class="expect-item">
-                        <p class="expect-question">"Do you work with other agencies?"</p>
-                        <p class="expect-answer">Often. We complement strategy firms, media agencies and in-house teams with creative production and storytelling expertise.</p>
-                    </div>
-                    <div class="expect-item">
-                        <p class="expect-question">"What's the investment?"</p>
-                        <p class="expect-answer">It varies with scope and ambition. We're transparent about costs from the first conversation and we never recommend more than what the story needs.</p>
+                    <div class="trust-point">
+                        <h4>Flexible Structure</h4>
+                        <p>Project-based, retainer or strategic integration — whatever serves the work.</p>
                     </div>
                 </div>
             </div>
         </section>
-
-        <!-- ════════════════════════════════════════
-             SECTION 5: THE INVITATION
-             ════════════════════════════════════════ -->
         <section class="invitation">
             <div class="invitation-inner">
-                <h2>Let's find out what we can build together.</h2>
-                <p class="invitation-sub">Every partnership starts with a conversation.</p>
-                <a href="https://solanki.co/connect.html?from=studios-partners" class="btn-primary-dark">Start a Conversation</a>
+                <h2>Let's build something together.</h2>
+                <p class="invitation-sub">Whether you're an agency looking for production support, an enterprise seeking a creative partner, or exploring strategic collaboration — we'd love to talk.</p>
+                <a href="https://solanki.co/connect.html?from=studios-partners" class="btn-primary-dark">Explore a Partnership</a>
             </div>
         </section>
-
     </main>
-
-    <!-- ── Footer ── -->
     <footer>
         <div class="footer-inner">
             <a href="https://solanki.co/studios.html" class="footer-back">&larr; Back to Studios</a>
@@ -533,6 +255,5 @@
             </div>
         </div>
     </footer>
-
 </body>
 </html>
