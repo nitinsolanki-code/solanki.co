@@ -4,16 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mora Sol Studios | Originals | Solanki Co</title>
-    <meta name="description" content="Mora Sol Originals — original entertainment, editorial content and creative experiments at the intersection of art, technology and culture.">
-    <meta property="og:title" content="Mora Sol Studios – Originals">
-    <meta property="og:description" content="Original entertainment, editorial content and creative experiments at the intersection of art, technology and culture.">
+    <meta name="description" content="Original creative work from Mora Sol Studios — stories told because we have to, not because we were asked.">
+    <link rel="canonical" href="https://solanki.co/studios-originals.html">
+    <meta property="og:title" content="Mora Sol Studios — Originals">
+    <meta property="og:description" content="Stories we tell because we have to.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://solanki.co/studios-originals.html">
-    <link rel="canonical" href="https://solanki.co/studios-originals.html">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='8' fill='%23E2DBD6'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='28' font-weight='300' fill='%231A1C1E' letter-spacing='2'%3ES%3C/text%3E%3C/svg%3E">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>S</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
         :root { --bg: #FCFAF7; --bg-card: #E2DBD6; --accent: #D4C4B0; --text: #1A1C1E; --text-mid: #554F49; --white: #FFFFFF; --bg-dark: #1A1C1E; --text-on-dark: #FCFAF7; --text-mid-on-dark: #D8D3CE; }
@@ -21,317 +20,228 @@
         body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); font-size: 17px; font-weight: 400; line-height: 1.7; -webkit-font-smoothing: antialiased; }
         h1, h2, h3, h4 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; line-height: 1.25; }
 
-        /* ── Header ── */
-        header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 18px 20px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; background: rgba(252, 250, 247, 0.95); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
-        header.scrolled { border-bottom: 1px solid rgba(212, 196, 176, 0.3); }
-        .hamburger { display: flex; align-items: center; gap: 10px; background: none; border: none; cursor: pointer; padding: 0; z-index: 1001; }
-        .hamburger-lines { display: flex; flex-direction: column; justify-content: center; width: 20px; height: 14px; }
-        .hamburger-lines span { display: block; width: 100%; height: 1px; background: var(--text); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
-        .hamburger-lines span:first-child { margin-bottom: 5px; }
-        .hamburger-label { font-family: 'Inter', sans-serif; font-size: 0.55rem; font-weight: 400; letter-spacing: 2px; text-transform: uppercase; color: var(--text); display: none; }
-        .hamburger.active .hamburger-lines span:first-child { transform: rotate(45deg) translate(2px, 2px); }
-        .hamburger.active .hamburger-lines span:last-child { transform: rotate(-45deg) translate(2px, -2px); }
-        .hamburger.active .hamburger-label { visibility: hidden; }
-        .header-logo { text-decoration: none; display: flex; align-items: center; gap: 0.6rem; justify-self: center; }
-        .logo-mark { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.4rem; font-weight: 300; color: var(--text); width: 36px; height: 36px; background: var(--bg-card); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
-        .logo-divider { width: 1px; height: 28px; background: var(--accent); }
-        .logo-text { display: flex; flex-direction: column; align-items: center; line-height: 1; }
-        .logo-name { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.15rem; font-weight: 300; color: var(--text); letter-spacing: 3px; padding-right: 3px; }
-        .logo-co { font-family: 'Inter', sans-serif; font-size: 0.5rem; font-weight: 300; color: var(--text-mid); letter-spacing: 1.5px; padding-right: 1.5px; margin-top: 3px; }
-        .nav-desktop { display: none; align-items: center; gap: 40px; }
-        .nav-desktop a { font-size: 0.625rem; font-weight: 400; color: var(--text); text-decoration: none; letter-spacing: 1.2px; text-transform: uppercase; transition: opacity 0.4s; }
-        .nav-desktop a:hover { opacity: 0.5; }
-        .header-right { display: flex; justify-content: flex-end; }
-        .connect-btn { display: inline-flex; align-items: center; justify-content: center; font-family: 'Inter', sans-serif; background: var(--bg-card); color: var(--text); border: 1px solid transparent; text-decoration: none; font-size: 0.6rem; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; padding: 10px 14px; min-height: 44px; white-space: nowrap; transition: opacity 0.4s; }
-        .connect-btn:hover { background: var(--accent); }
-        .mobile-nav { position: fixed; top: 0; left: 0; bottom: 0; width: 320px; max-width: 85vw; background: var(--bg); z-index: 1002; display: flex; flex-direction: column; align-items: flex-start; padding: 6rem 2.5rem 3rem; transform: translateX(-100%); transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
-        .mobile-nav.active { transform: translateX(0); box-shadow: 4px 0 24px rgba(0, 0, 0, 0.08); }
-        .mobile-nav a { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.8rem; font-weight: 400; color: var(--text); text-decoration: none; padding: 0.65rem 0; width: 100%; transition: opacity 0.3s; }
-        .mobile-nav a:hover { opacity: 0.5; }
+        header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 18px 20px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; background: rgba(252, 250, 247, 0.95); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+        .logo { font-family: 'Inter', sans-serif; font-size: 0.68rem; font-weight: 400; letter-spacing: 2.5px; text-transform: uppercase; color: var(--text); text-decoration: none; white-space: nowrap; }
+        .logo span { font-weight: 500; }
+        .header-connect { font-family: 'Inter', sans-serif; font-size: 0.68rem; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text); text-decoration: none; justify-self: end; }
+        .hamburger { display: none; background: none; border: none; cursor: pointer; padding: 4px; justify-self: end; }
+        .hamburger svg { width: 20px; height: 20px; stroke: var(--text); stroke-width: 1.5; }
 
-        .studios-subnav { display: flex; justify-content: center; gap: 2rem; padding: 12px 2rem; border-bottom: 1px solid rgba(212, 196, 176, 0.25); background: var(--bg); }
-        .studios-subnav a { font-family: 'Inter', sans-serif; font-size: 0.65rem; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-mid); text-decoration: none; transition: color 0.3s; padding: 2px 0; }
-        .studios-subnav a:hover { color: var(--text); }
-        .studios-subnav a.active { color: var(--text); border-bottom: 1px solid var(--text); }
+        .nav-overlay { position: fixed; inset: 0; background: var(--bg); z-index: 2000; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
+        .nav-overlay.active { opacity: 1; pointer-events: auto; }
+        .nav-close { position: absolute; top: 18px; right: 20px; background: none; border: none; cursor: pointer; padding: 4px; }
+        .nav-close svg { width: 20px; height: 20px; stroke: var(--text); stroke-width: 1.5; }
+        .nav-links { list-style: none; text-align: center; display: flex; flex-direction: column; gap: 0; }
+        .nav-links li a { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 2.4rem; font-weight: 300; color: var(--text); text-decoration: none; display: block; padding: 10px 0; transition: color 0.3s ease; }
+        .nav-links li a:hover { color: var(--accent); }
 
-        main { margin-top: 72px; }
-        .eyebrow { font-family: 'Inter', sans-serif; font-size: 0.75rem; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-mid); margin-bottom: 1.25rem; }
-        .line-accent { width: 48px; height: 2px; background: var(--text); margin-bottom: 1.5rem; }
-        .divider-center { width: 48px; height: 2px; background: var(--text); margin: 2rem auto; }
-        .section { padding: 100px 2rem; }
-        .section.alt { background: var(--bg-card); }
-        .section-inner { max-width: 720px; margin: 0 auto; }
-        .section h2 { font-size: clamp(1.6rem, 3.5vw, 2.6rem); font-weight: 400; margin-bottom: 1.5rem; }
-        .section p { font-size: 17px; line-height: 1.7; color: var(--text-mid); font-weight: 400; margin-bottom: 1.5rem; }
+        .sub-nav { background: var(--bg); border-bottom: 1px solid rgba(26, 28, 30, 0.08); padding: 0 20px; position: fixed; top: 56px; left: 0; right: 0; z-index: 999; }
+        .sub-nav-inner { max-width: 1100px; margin: 0 auto; display: flex; gap: 2rem; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+        .sub-nav-inner::-webkit-scrollbar { display: none; }
+        .sub-nav a { font-family: 'Inter', sans-serif; font-size: 0.68rem; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-mid); text-decoration: none; padding: 14px 0; white-space: nowrap; border-bottom: 1px solid transparent; transition: all 0.3s ease; }
+        .sub-nav a:hover, .sub-nav a.active { color: var(--text); border-bottom-color: var(--text); }
 
-        /* ── Hero ── */
-        .pillar-hero { min-height: 60vh; display: flex; align-items: center; justify-content: center; padding: 120px 2rem 80px; text-align: center; position: relative; background: var(--bg); }
-        .pillar-hero-content { max-width: 700px; animation: heroFade 1.2s ease 0.3s backwards; position: relative; z-index: 2; }
-        .pillar-lockup { margin-bottom: 2rem; }
-        .pillar-lockup .lockup-parent { font-family: 'Inter', sans-serif; font-size: 0.62rem; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: var(--text-mid); margin-bottom: 8px; }
-        .pillar-lockup .lockup-entity { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(2.8rem, 7vw, 5rem); font-weight: 300; letter-spacing: clamp(6px, 1.5vw, 14px); color: var(--text); line-height: 1.15; }
-        .hero-headline { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.6rem, 3.5vw, 2.4rem); font-weight: 400; font-style: italic; color: var(--text); margin-bottom: 1.5rem; line-height: 1.3; }
-        .hero-sub { font-size: 17px; color: var(--text-mid); line-height: 1.7; font-weight: 400; max-width: 560px; margin: 0 auto; }
+        .btn-primary-dark { display: inline-block; font-family: 'Inter', sans-serif; font-size: 0.68rem; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; color: var(--bg-dark); background: var(--text-on-dark); text-decoration: none; padding: 14px 32px; border: 1px solid var(--text-on-dark); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .btn-primary-dark:hover { background: transparent; color: var(--text-on-dark); }
 
-        /* ── Category cards ── */
-        .category-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; max-width: 1000px; margin: 3rem auto 0; }
-        .category-card { overflow: hidden; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
-        .category-card-image { aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); overflow: hidden; position: relative; }
-        .category-card-image.light { background: linear-gradient(135deg, var(--bg-card), var(--accent)); }
-        .category-card-image.dark { background: linear-gradient(135deg, rgba(212, 196, 176, 0.15), rgba(212, 196, 176, 0.05)); }
-        .category-card-image img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
-        .category-card:hover .category-card-image img { transform: scale(1.06); }
-        .category-card-image span { font-family: 'Inter', sans-serif; font-size: 0.72rem; font-weight: 400; letter-spacing: 2.5px; text-transform: uppercase; position: relative; z-index: 2; }
-        .category-card-image.light span { color: var(--text-mid); }
-        .category-card-image.dark span { color: var(--text-mid-on-dark); }
-        .category-card-body { padding: 1.5rem 0.25rem; }
-        .category-card-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.4rem; font-weight: 400; margin-bottom: 0.35rem; }
-        .category-card-desc { font-size: 0.92rem; line-height: 1.7; font-weight: 400; }
+        .section-label { font-family: 'Inter', sans-serif; font-size: 0.68rem; font-weight: 400; letter-spacing: 2.5px; text-transform: uppercase; color: var(--text-mid); margin-bottom: 1.5rem; }
+        .section-label-dark { color: var(--text-mid-on-dark); }
 
-        /* ── Dark Section ── */
-        .dark-section { background: var(--bg-dark); color: var(--text-on-dark); padding: 120px 2rem; }
-        .dark-section .eyebrow { color: var(--accent); }
-        .dark-section .line-accent { background: var(--accent); }
-        .dark-section h2 { color: var(--text-on-dark); font-size: clamp(1.8rem, 4vw, 2.8rem); }
-        .dark-section p { color: var(--text-mid-on-dark); }
-        .dark-section .category-card { border: 1px solid rgba(212, 196, 176, 0.15); }
-        .dark-section .category-card:hover { border-color: rgba(212, 196, 176, 0.3); }
-        .dark-section .category-card-body { padding: 1.5rem; }
-        .dark-section .category-card-title { color: var(--text-on-dark); }
-        .dark-section .category-card-desc { color: var(--text-mid-on-dark); }
-
-        /* ── Cinematic Break ── */
-        .cinematic-break { position: relative; height: 40vh; min-height: 280px; overflow: hidden; }
-        .cinematic-break img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .cinematic-break::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(26,28,30,0.3) 0%, rgba(26,28,30,0.5) 100%); }
-
-        /* ── Coming Soon ── */
-        .coming-soon { text-align: center; padding: 100px 2rem; }
-        .coming-soon h2 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); margin-bottom: 1rem; }
-        .coming-soon p { font-size: 17px; color: var(--text-mid); font-weight: 400; max-width: 540px; margin: 0 auto 2rem; line-height: 1.7; }
-        .interest-note { display: inline-block; font-family: 'Inter', sans-serif; font-size: 0.72rem; font-weight: 400; letter-spacing: 1px; text-transform: uppercase; color: var(--text-mid); padding: 12px 24px; border: 1px solid rgba(212, 196, 176, 0.5); }
-
-        /* ── CTA ── */
-        .cta-section { text-align: center; padding: 120px 2rem; }
-        .cta-section h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin-bottom: 1rem; }
-        .cta-section p { font-size: 17px; color: var(--text-mid); font-weight: 400; max-width: 540px; margin: 0 auto 2.5rem; line-height: 1.7; }
-        .btn-primary { display: inline-block; font-family: 'Inter', sans-serif; font-size: 0.68rem; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; color: var(--bg); background: var(--text); text-decoration: none; padding: 14px 32px; border: 1px solid var(--text); transition: all 0.3s; }
-        .btn-primary:hover { background: transparent; color: var(--text); }
-
-        .back-link { display: inline-flex; align-items: center; gap: 0.5rem; font-family: 'Inter', sans-serif; font-size: 0.72rem; font-weight: 500; color: var(--text); text-decoration: none; letter-spacing: 1px; text-transform: uppercase; border-bottom: 1px solid var(--text); padding-bottom: 2px; transition: all 0.3s; }
-        .back-link:hover { color: var(--accent); border-color: var(--accent); }
-        .back-section { text-align: center; padding: 60px 2rem 80px; }
-
-        footer { background: var(--bg); border-top: 1px solid rgba(212, 196, 176, 0.4); padding: 4rem 2rem 3rem; text-align: center; }
-        .footer-wordmark { display: flex; align-items: center; justify-content: center; gap: 0.6rem; margin-bottom: 1.5rem; }
-        .footer-mark { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.2rem; font-weight: 300; color: var(--text); width: 32px; height: 32px; background: var(--bg-card); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
-        .footer-divider { width: 1px; height: 24px; background: var(--accent); }
-        .footer-text { display: flex; flex-direction: column; align-items: center; line-height: 1; }
-        .footer-name { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.15rem; font-weight: 300; letter-spacing: 3px; padding-right: 3px; color: var(--text); }
-        .footer-co { font-family: 'Inter', sans-serif; font-size: 0.5rem; font-weight: 300; color: var(--text-mid); letter-spacing: 1.5px; padding-right: 1.5px; margin-top: 3px; }
-        .footer-rule { width: 48px; height: 2px; background: var(--text); margin: 0 auto 1.5rem; }
-        .footer-copy { font-size: 0.75rem; color: var(--text-mid); letter-spacing: 0.5px; margin-bottom: 1.25rem; font-weight: 300; }
-        .footer-socials { display: flex; justify-content: center; gap: 1.25rem; margin-bottom: 1.5rem; }
-        .footer-socials a { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 1px solid rgba(212, 196, 176, 0.5); border-radius: 50%; transition: all 0.3s; }
-        .footer-socials a:hover { border-color: var(--accent); background: rgba(237, 232, 227, 0.4); }
-        .footer-socials a svg { width: 14px; height: 14px; fill: var(--text-mid); transition: fill 0.3s; }
-        .footer-socials a:hover svg { fill: var(--text); }
-        .footer-links { display: flex; justify-content: center; gap: 2rem; }
-        .footer-links a { font-size: 0.72rem; color: var(--text-mid); text-decoration: none; letter-spacing: 0.5px; transition: color 0.3s; }
-        .footer-links a:hover { color: var(--text); }
-
-        .fade-in { opacity: 0; transform: translateY(40px); transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
-        .fade-in.visible { opacity: 1; transform: translateY(0); }
-        @keyframes heroFade { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
-
-        @media (max-width: 767px) {
-            body { font-size: 16px; }
-            .studios-subnav { gap: 1rem; flex-wrap: wrap; padding: 10px 1.5rem; }
-            .studios-subnav a { font-size: 0.6rem; letter-spacing: 1px; }
+        /* ── Hero (cinematic, dark) ── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 20px 80px;
+            background: linear-gradient(rgba(26, 28, 30, 0.55), rgba(26, 28, 30, 0.75)), url('https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=1600&h=900&fit=crop&q=80') center/cover no-repeat;
         }
-        @media (min-width: 768px) {
-            header { padding: 20px 40px; gap: 20px; }
-            .hamburger-label { display: block; }
-            .connect-btn { font-size: 0.65rem; padding: 11px 20px; }
-            .category-grid { grid-template-columns: repeat(3, 1fr); }
+        .hero-inner { max-width: 900px; margin: 0 auto; }
+        .hero .section-label { color: var(--text-mid-on-dark); }
+        .hero h1 { font-size: clamp(2.6rem, 5vw, 4rem); font-weight: 300; color: var(--text-on-dark); line-height: 1.15; margin-bottom: 1.5rem; }
+        .hero-sub { font-size: 17px; color: var(--text-mid-on-dark); line-height: 1.8; max-width: 620px; }
+
+        /* ── Collection ── */
+        .collection { padding: 100px 20px; background: var(--bg); }
+        .collection-inner { max-width: 1100px; margin: 0 auto; }
+        .collection-items { display: flex; flex-direction: column; gap: 60px; margin-top: 2rem; }
+        .collection-card {}
+        .collection-card img { width: 100%; height: clamp(280px, 40vh, 400px); object-fit: cover; display: block; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        .collection-card:hover img { transform: scale(1.01); }
+        .collection-card-text { padding-top: 1.5rem; max-width: 700px; }
+        .card-format { font-family: 'Inter', sans-serif; font-size: 0.68rem; font-weight: 400; letter-spacing: 2.5px; text-transform: uppercase; color: var(--text-mid); margin-bottom: 1rem; }
+        .card-hook { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 400; font-style: italic; color: var(--text); line-height: 1.3; margin-bottom: 1rem; }
+        .card-body { font-size: 16px; color: var(--text-mid); line-height: 1.8; }
+
+        /* ── Philosophy ── */
+        .philosophy { padding: 40px 20px 100px; background: var(--bg); }
+        .philosophy-inner { max-width: 900px; margin: 0 auto; padding-top: 3rem; border-top: 1px solid var(--accent); }
+        .philosophy-quote { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.3rem, 2.5vw, 1.7rem); font-style: italic; font-weight: 400; color: var(--text); line-height: 1.5; max-width: 750px; }
+
+        /* ── Invitation ── */
+        .invitation { background: var(--bg-dark); padding: 120px 20px; text-align: center; }
+        .invitation-inner { max-width: 700px; margin: 0 auto; }
+        .invitation h2 { font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 300; color: var(--text-on-dark); margin-bottom: 1.5rem; }
+        .invitation-sub { font-size: 17px; color: var(--text-mid-on-dark); line-height: 1.8; margin-bottom: 3rem; }
+
+        footer { padding: 60px 20px 40px; background: var(--bg); }
+        .footer-inner { max-width: 1100px; margin: 0 auto; }
+        .footer-back { display: inline-block; font-family: 'Inter', sans-serif; font-size: 0.68rem; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-mid); text-decoration: none; margin-bottom: 3rem; transition: color 0.3s ease; }
+        .footer-back:hover { color: var(--text); }
+        .footer-bottom { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 2rem; padding-top: 2rem; border-top: 1px solid rgba(26, 28, 30, 0.08); }
+        .footer-left .logo { display: block; margin-bottom: 1.5rem; }
+        .footer-social { display: flex; gap: 1.5rem; margin-bottom: 1rem; }
+        .footer-social a { font-family: 'Inter', sans-serif; font-size: 0.68rem; color: var(--text-mid); text-decoration: none; letter-spacing: 0.5px; transition: color 0.3s ease; }
+        .footer-social a:hover { color: var(--text); }
+        .footer-copy { font-family: 'Inter', sans-serif; font-size: 0.68rem; color: var(--text-mid); letter-spacing: 0.5px; }
+        .footer-right { display: flex; gap: 1.5rem; }
+        .footer-right a { font-family: 'Inter', sans-serif; font-size: 0.68rem; color: var(--text-mid); text-decoration: none; letter-spacing: 0.5px; transition: color 0.3s ease; }
+        .footer-right a:hover { color: var(--text); }
+
+        @media (max-width: 768px) {
+            .hamburger { display: block; }
+            .header-connect { display: none; }
+            header { grid-template-columns: auto 1fr auto; }
+            .hero { min-height: 80vh; padding: 120px 20px 60px; }
+            .hero h1 { font-size: 2.4rem; }
+            .collection { padding: 60px 20px; }
+            .collection-items { gap: 40px; }
+            .collection-card img { height: 260px; }
+            .philosophy { padding: 20px 20px 60px; }
+            .invitation { padding: 80px 20px; }
+            .sub-nav { top: 54px; }
+            .sub-nav-inner { gap: 1.2rem; }
+            .footer-bottom { flex-direction: column; align-items: flex-start; }
         }
-        @media (min-width: 1024px) {
-            header { padding: 22px 60px; }
-            .nav-desktop { display: flex; justify-self: end; }
-            .nav-desktop .connect-btn { font-size: 0.7rem; padding: 12px 28px; }
-            .header-right { display: none; }
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 2rem; }
+            .invitation h2 { font-size: 2rem; }
+            .card-hook { font-size: 1.4rem; }
+            .collection-card img { height: 220px; }
         }
-        @media (prefers-reduced-motion: reduce) {
-            .fade-in { opacity: 1; transform: none; transition: none; }
-            .pillar-hero-content { animation: none; }
-        }
+        @media (min-width: 769px) { .hamburger { display: none; } }
     </style>
 </head>
 <body>
 
     <header>
-        <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
-            <div class="hamburger-lines"><span></span><span></span></div>
-            <span class="hamburger-label">Menu</span>
+        <a href="https://solanki.co/index.html" class="logo"><span>S</span> SOLANKI CO</a>
+        <div></div>
+        <a href="https://solanki.co/connect.html" class="header-connect">Connect</a>
+        <button class="hamburger" onclick="document.querySelector('.nav-overlay').classList.add('active')" aria-label="Menu">
+            <svg viewBox="0 0 24 24" fill="none"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
         </button>
-        <a href="index.html" class="header-logo">
-            <span class="logo-mark">S</span><span class="logo-divider"></span>
-            <span class="logo-text"><span class="logo-name">SOLANKI</span><span class="logo-co">CO</span></span>
-        </a>
-        <div class="header-right"><a href="connect.html" class="connect-btn">Connect</a></div>
-        <nav class="nav-desktop">
-            <a href="foundation.html">Foundation</a><a href="capital.html">Capital</a><a href="advisory.html">Advisory</a>
-            <a href="digital.html">Digital</a><a href="studios.html" class="active">Studios</a><a href="travel.html">Travel</a>
-            <a href="connect.html" class="connect-btn">Connect</a>
-        </nav>
     </header>
-    <nav class="mobile-nav" id="mobileNav">
-        <a href="foundation.html">Foundation</a><a href="capital.html">Capital</a><a href="advisory.html">Advisory</a>
-        <a href="digital.html">Digital</a><a href="studios.html">Studios</a><a href="travel.html">Travel</a>
+
+    <nav class="nav-overlay">
+        <button class="nav-close" onclick="this.parentElement.classList.remove('active')" aria-label="Close">
+            <svg viewBox="0 0 24 24" fill="none"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+        <ul class="nav-links">
+            <li><a href="https://solanki.co/foundation.html" onclick="this.closest('.nav-overlay').classList.remove('active')">Foundation</a></li>
+            <li><a href="https://solanki.co/capital.html" onclick="this.closest('.nav-overlay').classList.remove('active')">Capital</a></li>
+            <li><a href="https://solanki.co/advisory.html" onclick="this.closest('.nav-overlay').classList.remove('active')">Advisory</a></li>
+            <li><a href="https://solanki.co/digital.html" onclick="this.closest('.nav-overlay').classList.remove('active')">Digital</a></li>
+            <li><a href="https://solanki.co/studios.html" onclick="this.closest('.nav-overlay').classList.remove('active')">Studios</a></li>
+            <li><a href="https://solanki.co/travel.html" onclick="this.closest('.nav-overlay').classList.remove('active')">Travel</a></li>
+            <li><a href="https://solanki.co/connect.html" onclick="this.closest('.nav-overlay').classList.remove('active')">Connect</a></li>
+        </ul>
     </nav>
 
+    <div class="sub-nav">
+        <div class="sub-nav-inner">
+            <a href="https://solanki.co/studios.html">Overview</a>
+            <a href="https://solanki.co/studios-work.html">Selected Work</a>
+            <a href="https://solanki.co/studios-ai.html">AI Studio</a>
+            <a href="https://solanki.co/studios-partners.html">Partnerships</a>
+            <a href="https://solanki.co/studios-originals.html" class="active">Originals</a>
+        </div>
+    </div>
+
     <main>
-        <nav class="studios-subnav" aria-label="Studios navigation">
-            <a href="studios.html">Overview</a><a href="studios-work.html">Selected Work</a>
-            <a href="studios-ai.html">AI Studio</a><a href="studios-partners.html">Partnerships</a>
-            <a href="studios-originals.html" class="active">Originals</a>
-        </nav>
 
-        <section class="pillar-hero">
-            <div class="pillar-hero-content">
-                <div class="pillar-lockup">
-                    <div class="lockup-parent">MORA SOL</div>
-                    <div class="lockup-entity">STUDIOS</div>
-                </div>
-                <h1 class="hero-headline">Where Imagination Leads.</h1>
-                <p class="hero-sub">Original stories, characters and creative worlds at the intersection of entertainment, technology and culture.</p>
+        <!-- ── Cinematic Hero ── -->
+        <section class="hero">
+            <div class="hero-inner">
+                <p class="section-label section-label-dark">Originals</p>
+                <h1>Stories we tell because we have to.</h1>
+                <p class="hero-sub">Not every story starts with a client. Some start with a question, an obsession, or a world that won't leave you alone. These are ours.</p>
             </div>
         </section>
 
-        <!-- ═══ VISION ═══ -->
-        <section class="section">
-            <div class="section-inner fade-in">
-                <div class="eyebrow">Mora Sol Originals</div>
-                <div class="line-accent"></div>
-                <h2>Stories We're Bringing to Life</h2>
-                <p>The best creative studios don't just serve clients — they create. Mora Sol Originals is where we build our own intellectual property, explore new creative formats and push the boundaries of what's possible when art meets technology.</p>
-                <p>From animated entertainment and editorial storytelling to experimental AI films and emerging media, Originals represents our commitment to creative vision and original expression.</p>
-            </div>
-        </section>
+        <!-- ── Collection ── -->
+        <section class="collection">
+            <div class="collection-inner">
+                <p class="section-label">In Development</p>
+                <div class="collection-items">
 
-        <!-- ═══ ENTERTAINMENT ═══ -->
-        <section class="section alt">
-            <div class="section-inner fade-in">
-                <div class="eyebrow">Entertainment</div>
-                <div class="line-accent"></div>
-                <h2>Characters, Stories &amp; Worlds</h2>
-                <p>Original animated series, characters and stories designed to inspire, entertain and connect with audiences across platforms and cultures.</p>
-            </div>
-            <div class="category-grid fade-in" style="padding:0 2rem; max-width:500px; margin:0 auto;">
-                <div class="category-card">
-                    <div class="category-card-image light">
-                        <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=800&h=450&fit=crop&q=80" alt="Entertainment — original characters and stories" loading="lazy">
+                    <div class="collection-card">
+                        <img src="https://images.unsplash.com/photo-1518834107591-26100631d614?w=1200&h=500&fit=crop&q=80" alt="Dramatic urban landscape" loading="lazy">
+                        <div class="collection-card-text">
+                            <p class="card-format">Short Film</p>
+                            <h3 class="card-hook">What does a city remember when everyone leaves?</h3>
+                            <p class="card-body">An experimental short exploring urban decay and memory through AI-generated environments and original score. Currently in concept development.</p>
+                        </div>
                     </div>
-                    <div class="category-card-body">
-                        <div class="category-card-title">Original Characters &amp; Stories</div>
-                        <p class="category-card-desc">Original animated characters, stories and worlds designed to inspire and connect across platforms and cultures.</p>
+
+                    <div class="collection-card">
+                        <img src="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=1200&h=500&fit=crop&q=80" alt="Editorial portrait series" loading="lazy">
+                        <div class="collection-card-text">
+                            <p class="card-format">Editorial Series</p>
+                            <h3 class="card-hook">Twelve conversations with people who changed their minds.</h3>
+                            <p class="card-body">A long-form editorial project documenting pivotal moments of transformation — in careers, beliefs and creative practice. Photography and interviews.</p>
+                        </div>
                     </div>
+
+                    <div class="collection-card">
+                        <img src="https://images.unsplash.com/photo-1504805572947-34fad45aed93?w=1200&h=500&fit=crop&q=80" alt="Creative exploration" loading="lazy">
+                        <div class="collection-card-text">
+                            <p class="card-format">Creative Lab</p>
+                            <h3 class="card-hook">Teaching machines to dream — and showing you what they see.</h3>
+                            <p class="card-body">An ongoing exploration of generative AI as a creative medium. Original visual works, synthetic characters and experimental narratives born from human prompts and machine imagination.</p>
+                        </div>
+                    </div>
+
                 </div>
             </div>
         </section>
 
-        <!-- ═══ EDITORIAL ═══ -->
-        <section class="section">
-            <div class="section-inner fade-in">
-                <div class="eyebrow">Editorial</div>
-                <div class="line-accent"></div>
-                <h2>Ideas Worth Sharing</h2>
-                <p>Founder stories, cultural conversations, interviews and thought pieces that explore the ideas, people and forces shaping creativity, business and culture.</p>
-            </div>
-            <div class="category-grid fade-in" style="padding:0 2rem; max-width:500px; margin:0 auto;">
-                <div class="category-card">
-                    <div class="category-card-image light">
-                        <img src="https://images.unsplash.com/photo-1457369804613-52c61a468e7d?w=800&h=450&fit=crop&q=80" alt="Editorial — conversations and culture" loading="lazy">
-                    </div>
-                    <div class="category-card-body">
-                        <div class="category-card-title">Conversations &amp; Culture</div>
-                        <p class="category-card-desc">Conversations, interviews and thought pieces exploring the ideas, people and creative forces shaping business, design and culture.</p>
-                    </div>
-                </div>
+        <!-- ── Philosophy ── -->
+        <section class="philosophy">
+            <div class="philosophy-inner">
+                <p class="philosophy-quote">Originals exist because we believe a studio should make things — not just for clients, but for the culture. The projects that start without a brief are often the ones that define who we are.</p>
             </div>
         </section>
 
-        <!-- ═══ CINEMATIC BREAK ═══ -->
-        <div class="cinematic-break">
-            <img src="https://images.unsplash.com/photo-1535016120720-40c646be5580?w=1600&h=600&fit=crop&q=80" alt="" loading="lazy" aria-hidden="true">
-        </div>
-
-        <!-- ═══ CREATIVE LAB ═══ -->
-        <section class="dark-section">
-            <div class="section-inner fade-in">
-                <div class="eyebrow">Creative Lab</div>
-                <div class="line-accent"></div>
-                <h2>Experiments &amp; Explorations</h2>
-                <p>Experimental AI films, new media concepts, creative technology explorations and boundary-pushing projects that challenge what's possible.</p>
-            </div>
-            <div class="category-grid fade-in" style="padding:0 2rem; max-width:500px; margin:0 auto;">
-                <div class="category-card">
-                    <div class="category-card-image dark">
-                        <img src="https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?w=800&h=450&fit=crop&q=80" alt="Creative Lab — AI and experimental media" loading="lazy">
-                    </div>
-                    <div class="category-card-body">
-                        <div class="category-card-title">AI &amp; Experimental Media</div>
-                        <p class="category-card-desc">AI-powered filmmaking, generative art and emerging creative formats that challenge conventional storytelling and visual expression.</p>
-                    </div>
-                </div>
+        <!-- ── Invitation ── -->
+        <section class="invitation">
+            <div class="invitation-inner">
+                <h2>Want to follow along?</h2>
+                <p class="invitation-sub">We share originals as they develop. If you're curious about what we're building next, stay connected.</p>
+                <a href="https://solanki.co/connect.html?from=studios-originals" class="btn-primary-dark">Stay Connected</a>
             </div>
         </section>
 
-        <!-- ═══ THE WORLDS WE'RE BUILDING ═══ -->
-        <section class="coming-soon fade-in">
-            <div class="eyebrow">The Creative Vision</div>
-            <div class="divider-center"></div>
-            <h2>The Worlds We're Building</h2>
-            <p>Originals is where our creative ambition lives — characters with depth, stories with purpose and formats that challenge convention. Every project begins with a question worth answering.</p>
-            <span class="interest-note">Follow the Journey</span>
-        </section>
-
-        <!-- ═══ CTA ═══ -->
-        <section class="cta-section fade-in">
-            <div class="eyebrow">Collaborate With Us</div>
-            <div class="divider-center"></div>
-            <h2>Have an Original Idea?</h2>
-            <p>We're always interested in collaborating with writers, artists, filmmakers and creative technologists on original projects. If you have an idea worth exploring, let's talk.</p>
-            <a href="connect.html?from=studios-originals" class="btn-primary">Start a Conversation</a>
-        </section>
-
-        <div class="back-section fade-in">
-            <a href="studios.html" class="back-link"><span>&larr;</span> Back to Studios</a>
-        </div>
     </main>
 
     <footer>
-        <div class="footer-wordmark">
-            <span class="footer-mark">S</span><span class="footer-divider"></span>
-            <span class="footer-text"><span class="footer-name">SOLANKI</span><span class="footer-co">CO</span></span>
+        <div class="footer-inner">
+            <a href="https://solanki.co/studios.html" class="footer-back">&larr; Back to Studios</a>
+            <div class="footer-bottom">
+                <div class="footer-left">
+                    <a href="https://solanki.co/index.html" class="logo"><span>S</span> SOLANKI CO</a>
+                    <div class="footer-social">
+                        <a href="https://instagram.com/solanki.co">Instagram</a>
+                        <a href="https://x.com/solanki">X</a>
+                    </div>
+                    <p class="footer-copy">&copy; 2026 Solanki Co</p>
+                </div>
+                <div class="footer-right">
+                    <a href="https://solanki.co/privacy.html">Privacy</a>
+                    <a href="https://solanki.co/terms.html">Terms</a>
+                </div>
+            </div>
         </div>
-        <div class="footer-rule"></div>
-        <div class="footer-socials">
-            <a href="https://instagram.com/solanki.co" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.17.054 1.97.24 2.43.403a4.08 4.08 0 011.47.957c.453.453.757.91.957 1.47.163.46.35 1.26.403 2.43.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.054 1.17-.24 1.97-.403 2.43a4.08 4.08 0 01-.957 1.47 4.08 4.08 0 01-1.47.957c-.46.163-1.26.35-2.43.403-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.17-.054-1.97-.24-2.43-.403a4.08 4.08 0 01-1.47-.957 4.08 4.08 0 01-.957-1.47c-.163-.46-.35-1.26-.403-2.43C2.175 15.584 2.163 15.204 2.163 12s.012-3.584.07-4.85c.054-1.17.24-1.97.403-2.43a4.08 4.08 0 01.957-1.47A4.08 4.08 0 015.063 2.3c.46-.163 1.26-.35 2.43-.403C8.759 1.84 9.139 1.827 12 1.827zM12 0C8.741 0 8.333.014 7.053.072 5.775.13 4.903.333 4.14.63a5.876 5.876 0 00-2.126 1.384A5.876 5.876 0 00.63 4.14C.333 4.903.13 5.775.072 7.053.014 8.333 0 8.741 0 12s.014 3.667.072 4.947c.058 1.278.261 2.15.558 2.913a5.876 5.876 0 001.384 2.126A5.876 5.876 0 004.14 23.37c.763.297 1.635.5 2.913.558C8.333 23.986 8.741 24 12 24s3.667-.014 4.947-.072c1.278-.058 2.15-.261 2.913-.558a5.876 5.876 0 002.126-1.384 5.876 5.876 0 001.384-2.126c.297-.763.5-1.635.558-2.913C23.986 15.667 24 15.259 24 12s-.014-3.667-.072-4.947c-.058-1.278-.261-2.15-.558-2.913a5.876 5.876 0 00-1.384-2.126A5.876 5.876 0 0019.86.63C19.097.333 18.225.13 16.947.072 15.667.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
-            <a href="https://x.com/solanki" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-        </div>
-        <p class="footer-copy">&copy; 2026 Solanki Co</p>
-        <div class="footer-links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
     </footer>
 
-    <script>
-        const hamburger = document.getElementById('hamburger');
-        const mobileNav = document.getElementById('mobileNav');
-        hamburger.addEventListener('click', () => { hamburger.classList.toggle('active'); hamburger.setAttribute('aria-expanded', hamburger.classList.contains('active')); mobileNav.classList.toggle('active'); });
-        mobileNav.querySelectorAll('a').forEach(link => { link.addEventListener('click', () => { hamburger.classList.remove('active'); mobileNav.classList.remove('active'); }); });
-        window.addEventListener('scroll', () => { document.querySelector('header').classList.toggle('scrolled', window.scrollY > 10); });
-        const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } }); }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
-        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-    </script>
 </body>
 </html>
