@@ -4,22 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mora Sol Studios | Originals | Solanki Co</title>
-    <meta name="description" content="Original creative work from Mora Sol Studios — stories told because we have to, not because we were asked.">
+    <meta name="description" content="Original creative work from Mora Sol Studios — self-initiated films, visual experiments and creative explorations. Some stories don't wait for a brief.">
+    <meta name="keywords" content="original creative work, independent film, visual experiments, creative studio originals, Palm Beach creative studio">
     <link rel="canonical" href="https://solanki.co/studios-originals.html">
     <meta property="og:title" content="Mora Sol Studios — Originals">
-    <meta property="og:description" content="Stories we tell because we have to.">
+    <meta property="og:description" content="Some stories don't wait for a brief. These are the projects we made because we had to.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://solanki.co/studios-originals.html">
     <meta name="twitter:card" content="summary">
+    <meta name="twitter:site" content="@solanki">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>S</text></svg>">
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
         :root { --bg: #FCFAF7; --bg-card: #E2DBD6; --accent: #D4C4B0; --text: #1A1C1E; --text-mid: #554F49; --white: #FFFFFF; --bg-dark: #1A1C1E; --text-on-dark: #FCFAF7; --text-mid-on-dark: #D8D3CE; }
         html { scroll-behavior: smooth; }
-        body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); font-size: 17px; font-weight: 400; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+        body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); font-size: 17px; font-weight: 400; line-height: 1.7; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
         h1, h2, h3, h4 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; line-height: 1.25; }
 
+        /* ── Header ── */
         header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 18px 20px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; background: rgba(252, 250, 247, 0.95); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
         .logo { font-family: 'Inter', sans-serif; font-size: 0.68rem; font-weight: 400; letter-spacing: 2.5px; text-transform: uppercase; color: var(--text); text-decoration: none; white-space: nowrap; }
         .logo span { font-weight: 500; }
@@ -27,6 +30,7 @@
         .hamburger { display: none; background: none; border: none; cursor: pointer; padding: 4px; justify-self: end; }
         .hamburger svg { width: 20px; height: 20px; stroke: var(--text); stroke-width: 1.5; }
 
+        /* ── Full-screen Nav ── */
         .nav-overlay { position: fixed; inset: 0; background: var(--bg); z-index: 2000; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
         .nav-overlay.active { opacity: 1; pointer-events: auto; }
         .nav-close { position: absolute; top: 18px; right: 20px; background: none; border: none; cursor: pointer; padding: 4px; }
@@ -35,54 +39,169 @@
         .nav-links li a { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 2.4rem; font-weight: 300; color: var(--text); text-decoration: none; display: block; padding: 10px 0; transition: color 0.3s ease; }
         .nav-links li a:hover { color: var(--accent); }
 
+        /* ── Sub Navigation ── */
         .sub-nav { background: var(--bg); border-bottom: 1px solid rgba(26, 28, 30, 0.08); padding: 0 20px; position: fixed; top: 56px; left: 0; right: 0; z-index: 999; }
         .sub-nav-inner { max-width: 1100px; margin: 0 auto; display: flex; gap: 2rem; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
         .sub-nav-inner::-webkit-scrollbar { display: none; }
         .sub-nav a { font-family: 'Inter', sans-serif; font-size: 0.68rem; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-mid); text-decoration: none; padding: 14px 0; white-space: nowrap; border-bottom: 1px solid transparent; transition: all 0.3s ease; }
         .sub-nav a:hover, .sub-nav a.active { color: var(--text); border-bottom-color: var(--text); }
 
+        /* ── Buttons ── */
         .btn-primary-dark { display: inline-block; font-family: 'Inter', sans-serif; font-size: 0.68rem; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; color: var(--bg-dark); background: var(--text-on-dark); text-decoration: none; padding: 14px 32px; border: 1px solid var(--text-on-dark); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
         .btn-primary-dark:hover { background: transparent; color: var(--text-on-dark); }
 
+        /* ── Section Label ── */
         .section-label { font-family: 'Inter', sans-serif; font-size: 0.68rem; font-weight: 400; letter-spacing: 2.5px; text-transform: uppercase; color: var(--text-mid); margin-bottom: 1.5rem; }
         .section-label-dark { color: var(--text-mid-on-dark); }
 
-        /* ── Hero (cinematic, dark) ── */
+        /* ════════════════════════════════════════
+           SECTION 1: HERO — Typographic
+           ════════════════════════════════════════ */
         .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            padding: 120px 20px 80px;
-            background: linear-gradient(rgba(26, 28, 30, 0.55), rgba(26, 28, 30, 0.75)), url('https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=1600&h=900&fit=crop&q=80') center/cover no-repeat;
+            padding: 180px 20px 60px;
+            background: var(--bg);
         }
-        .hero-inner { max-width: 900px; margin: 0 auto; }
-        .hero .section-label { color: var(--text-mid-on-dark); }
-        .hero h1 { font-size: clamp(2.6rem, 5vw, 4rem); font-weight: 300; color: var(--text-on-dark); line-height: 1.15; margin-bottom: 1.5rem; }
-        .hero-sub { font-size: 17px; color: var(--text-mid-on-dark); line-height: 1.8; max-width: 620px; }
+        .hero-inner {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .hero h1 {
+            font-size: clamp(2.6rem, 5vw, 4.2rem);
+            font-weight: 300;
+            color: var(--text);
+            line-height: 1.15;
+            margin-bottom: 2rem;
+        }
+        .hero-sub {
+            font-size: 17px;
+            color: var(--text-mid);
+            line-height: 1.8;
+            max-width: 500px;
+        }
 
-        /* ── Collection ── */
-        .collection { padding: 100px 20px; background: var(--bg); }
-        .collection-inner { max-width: 1100px; margin: 0 auto; }
-        .collection-items { display: flex; flex-direction: column; gap: 60px; margin-top: 2rem; }
-        .collection-card {}
-        .collection-card img { width: 100%; height: clamp(280px, 40vh, 400px); object-fit: cover; display: block; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
-        .collection-card:hover img { transform: scale(1.01); }
-        .collection-card-text { padding-top: 1.5rem; max-width: 700px; }
-        .card-format { font-family: 'Inter', sans-serif; font-size: 0.68rem; font-weight: 400; letter-spacing: 2.5px; text-transform: uppercase; color: var(--text-mid); margin-bottom: 1rem; }
-        .card-hook { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 400; font-style: italic; color: var(--text); line-height: 1.3; margin-bottom: 1rem; }
-        .card-body { font-size: 16px; color: var(--text-mid); line-height: 1.8; }
+        /* ════════════════════════════════════════
+           SECTION 2: THE WHY
+           ════════════════════════════════════════ */
+        .the-why {
+            padding: 40px 20px 120px;
+            background: var(--bg);
+        }
+        .the-why-inner {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .the-why-text {
+            font-size: 1.15rem;
+            color: var(--text);
+            line-height: 1.85;
+            max-width: 680px;
+            font-weight: 300;
+        }
+        .the-why-divider {
+            width: 100%;
+            height: 1px;
+            background: var(--accent);
+            margin-top: 4rem;
+        }
 
-        /* ── Philosophy ── */
-        .philosophy { padding: 40px 20px 100px; background: var(--bg); }
-        .philosophy-inner { max-width: 900px; margin: 0 auto; padding-top: 3rem; border-top: 1px solid var(--accent); }
-        .philosophy-quote { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.3rem, 2.5vw, 1.7rem); font-style: italic; font-weight: 400; color: var(--text); line-height: 1.5; max-width: 750px; }
+        /* ════════════════════════════════════════
+           SECTION 3: FEATURED ORIGINALS
+           ════════════════════════════════════════ */
+        .originals {
+            padding: 0 20px 120px;
+            background: var(--bg);
+        }
+        .originals-inner {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .original-block {
+            margin-bottom: 100px;
+        }
+        .original-block:last-child {
+            margin-bottom: 0;
+        }
+        .original-image {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            display: block;
+            margin-bottom: 2rem;
+        }
+        .original-tag {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 400;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--text-mid);
+            margin-bottom: 1rem;
+        }
+        .original-title {
+            font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+            font-weight: 400;
+            color: var(--text);
+            margin-bottom: 1.2rem;
+            line-height: 1.2;
+        }
+        .original-text {
+            font-size: 17px;
+            color: var(--text-mid);
+            line-height: 1.8;
+            max-width: 600px;
+        }
 
-        /* ── Invitation ── */
-        .invitation { background: var(--bg-dark); padding: 120px 20px; text-align: center; }
-        .invitation-inner { max-width: 700px; margin: 0 auto; }
-        .invitation h2 { font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 300; color: var(--text-on-dark); margin-bottom: 1.5rem; }
-        .invitation-sub { font-size: 17px; color: var(--text-mid-on-dark); line-height: 1.8; margin-bottom: 3rem; }
+        /* ════════════════════════════════════════
+           SECTION 4: WHAT'S NEXT — Dark
+           ════════════════════════════════════════ */
+        .whats-next {
+            background: var(--bg-dark);
+            padding: 100px 20px;
+        }
+        .whats-next-inner {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .whats-next h2 {
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            font-weight: 300;
+            color: var(--text-on-dark);
+            margin-bottom: 2rem;
+        }
+        .whats-next p {
+            font-size: 17px;
+            color: var(--text-mid-on-dark);
+            line-height: 1.8;
+            max-width: 550px;
+        }
 
+        /* ════════════════════════════════════════
+           SECTION 5: THE INVITATION — Dark
+           ════════════════════════════════════════ */
+        .invitation {
+            background: var(--bg-dark);
+            padding: 40px 20px 120px;
+            text-align: center;
+            border-top: 1px solid rgba(216, 211, 206, 0.08);
+        }
+        .invitation-inner {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .invitation h2 {
+            font-size: clamp(2.4rem, 5vw, 3.8rem);
+            font-weight: 300;
+            color: var(--text-on-dark);
+            margin-bottom: 1.5rem;
+        }
+        .invitation-sub {
+            font-size: 17px;
+            color: var(--text-mid-on-dark);
+            line-height: 1.8;
+            margin-bottom: 3rem;
+        }
+
+        /* ── Footer ── */
         footer { padding: 60px 20px 40px; background: var(--bg); }
         .footer-inner { max-width: 1100px; margin: 0 auto; }
         .footer-back { display: inline-block; font-family: 'Inter', sans-serif; font-size: 0.68rem; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-mid); text-decoration: none; margin-bottom: 3rem; transition: color 0.3s ease; }
@@ -97,32 +216,36 @@
         .footer-right a { font-family: 'Inter', sans-serif; font-size: 0.68rem; color: var(--text-mid); text-decoration: none; letter-spacing: 0.5px; transition: color 0.3s ease; }
         .footer-right a:hover { color: var(--text); }
 
+        /* ── Responsive ── */
         @media (max-width: 768px) {
             .hamburger { display: block; }
             .header-connect { display: none; }
             header { grid-template-columns: auto 1fr auto; }
-            .hero { min-height: 80vh; padding: 120px 20px 60px; }
+            .hero { padding: 150px 20px 40px; }
             .hero h1 { font-size: 2.4rem; }
-            .collection { padding: 60px 20px; }
-            .collection-items { gap: 40px; }
-            .collection-card img { height: 260px; }
-            .philosophy { padding: 20px 20px 60px; }
-            .invitation { padding: 80px 20px; }
+            .the-why { padding: 20px 20px 80px; }
+            .originals { padding: 0 20px 80px; }
+            .original-block { margin-bottom: 60px; }
+            .whats-next { padding: 80px 20px; }
+            .invitation { padding: 40px 20px 80px; }
             .sub-nav { top: 54px; }
             .sub-nav-inner { gap: 1.2rem; }
             .footer-bottom { flex-direction: column; align-items: flex-start; }
         }
         @media (max-width: 480px) {
             .hero h1 { font-size: 2rem; }
+            .original-title { font-size: 1.6rem; }
+            .whats-next h2 { font-size: 1.8rem; }
             .invitation h2 { font-size: 2rem; }
-            .card-hook { font-size: 1.4rem; }
-            .collection-card img { height: 220px; }
         }
-        @media (min-width: 769px) { .hamburger { display: none; } }
+        @media (min-width: 769px) {
+            .hamburger { display: none; }
+        }
     </style>
 </head>
 <body>
 
+    <!-- ── Header ── -->
     <header>
         <a href="https://solanki.co/index.html" class="logo"><span>S</span> SOLANKI CO</a>
         <div></div>
@@ -132,6 +255,7 @@
         </button>
     </header>
 
+    <!-- ── Full-screen Nav ── -->
     <nav class="nav-overlay">
         <button class="nav-close" onclick="this.parentElement.classList.remove('active')" aria-label="Close">
             <svg viewBox="0 0 24 24" fill="none"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
@@ -147,6 +271,7 @@
         </ul>
     </nav>
 
+    <!-- ── Sub Navigation ── -->
     <div class="sub-nav">
         <div class="sub-nav-inner">
             <a href="https://solanki.co/studios.html">Overview</a>
@@ -159,70 +284,82 @@
 
     <main>
 
-        <!-- ── Cinematic Hero ── -->
+        <!-- ════════════════════════════════════════
+             SECTION 1: HERO
+             ════════════════════════════════════════ -->
         <section class="hero">
             <div class="hero-inner">
-                <p class="section-label section-label-dark">Originals</p>
-                <h1>Stories we tell because we have to.</h1>
-                <p class="hero-sub">Not every story starts with a client. Some start with a question, an obsession, or a world that won't leave you alone. These are ours.</p>
+                <p class="section-label">Originals</p>
+                <h1>Some stories don't wait for a brief.</h1>
+                <p class="hero-sub">These are the projects we made because we had to — born from curiosity, restlessness, and the need to find out what happens next.</p>
             </div>
         </section>
 
-        <!-- ── Collection ── -->
-        <section class="collection">
-            <div class="collection-inner">
-                <p class="section-label">In Development</p>
-                <div class="collection-items">
-
-                    <div class="collection-card">
-                        <img src="https://images.unsplash.com/photo-1518834107591-26100631d614?w=1200&h=500&fit=crop&q=80" alt="Dramatic urban landscape" loading="lazy">
-                        <div class="collection-card-text">
-                            <p class="card-format">Short Film</p>
-                            <h3 class="card-hook">What does a city remember when everyone leaves?</h3>
-                            <p class="card-body">An experimental short exploring urban decay and memory through AI-generated environments and original score. Currently in concept development.</p>
-                        </div>
-                    </div>
-
-                    <div class="collection-card">
-                        <img src="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=1200&h=500&fit=crop&q=80" alt="Editorial portrait series" loading="lazy">
-                        <div class="collection-card-text">
-                            <p class="card-format">Editorial Series</p>
-                            <h3 class="card-hook">Twelve conversations with people who changed their minds.</h3>
-                            <p class="card-body">A long-form editorial project documenting pivotal moments of transformation — in careers, beliefs and creative practice. Photography and interviews.</p>
-                        </div>
-                    </div>
-
-                    <div class="collection-card">
-                        <img src="https://images.unsplash.com/photo-1504805572947-34fad45aed93?w=1200&h=500&fit=crop&q=80" alt="Creative exploration" loading="lazy">
-                        <div class="collection-card-text">
-                            <p class="card-format">Creative Lab</p>
-                            <h3 class="card-hook">Teaching machines to dream — and showing you what they see.</h3>
-                            <p class="card-body">An ongoing exploration of generative AI as a creative medium. Original visual works, synthetic characters and experimental narratives born from human prompts and machine imagination.</p>
-                        </div>
-                    </div>
-
-                </div>
+        <!-- ════════════════════════════════════════
+             SECTION 2: THE WHY
+             ════════════════════════════════════════ -->
+        <section class="the-why">
+            <div class="the-why-inner">
+                <p class="the-why-text">A studio that only makes client work eventually loses its voice. Originals are where we experiment — where we push into ideas that have no deadline, no deliverable, no approval process. They're where we find out what we're capable of when no one's watching. And they're what makes the client work better, because a studio that creates for itself brings a different kind of energy to everything it touches.</p>
+                <div class="the-why-divider"></div>
             </div>
         </section>
 
-        <!-- ── Philosophy ── -->
-        <section class="philosophy">
-            <div class="philosophy-inner">
-                <p class="philosophy-quote">Originals exist because we believe a studio should make things — not just for clients, but for the culture. The projects that start without a brief are often the ones that define who we are.</p>
+        <!-- ════════════════════════════════════════
+             SECTION 3: FEATURED ORIGINALS
+             ════════════════════════════════════════ -->
+        <section class="originals">
+            <div class="originals-inner">
+
+                <article class="original-block">
+                    <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=1200&q=80" alt="Retro gaming aesthetic" class="original-image" loading="lazy">
+                    <p class="original-tag">Visual Exploration</p>
+                    <h3 class="original-title">Digital Ghosts</h3>
+                    <p class="original-text">An exploration of nostalgia and digital memory — what happens to the worlds we used to live in when the screens go dark. Part photographic essay, part visual meditation on the objects that shaped how a generation learned to see.</p>
+                </article>
+
+                <article class="original-block">
+                    <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=1200&q=80" alt="Abstract digital patterns" class="original-image" loading="lazy">
+                    <p class="original-tag">Experiment</p>
+                    <h3 class="original-title">Language Without Letters</h3>
+                    <p class="original-text">Can a brand speak without words? An ongoing experiment in pure visual language — shape, motion, color, texture — to see what meaning emerges when you strip away everything except the feeling.</p>
+                </article>
+
+                <article class="original-block">
+                    <img src="https://images.unsplash.com/photo-1535016120720-40c646be5580?w=1200&q=80" alt="Cinematic film still" class="original-image" loading="lazy">
+                    <p class="original-tag">Short Film</p>
+                    <h3 class="original-title">What We Left Behind</h3>
+                    <p class="original-text">A four-minute film about the spaces between departure and arrival. No dialogue. No narration. Just light, architecture and the weight of a room after someone has left it. Shot in a single afternoon in an empty building in West Palm Beach.</p>
+                </article>
+
             </div>
         </section>
 
-        <!-- ── Invitation ── -->
+        <!-- ════════════════════════════════════════
+             SECTION 4: WHAT'S NEXT
+             ════════════════════════════════════════ -->
+        <section class="whats-next">
+            <div class="whats-next-inner">
+                <p class="section-label section-label-dark">What's Next</p>
+                <h2>Always in progress.</h2>
+                <p>New work is always in progress. Some of it will find you here. Some of it won't. The best originals tend to arrive when you're not looking for them — which is exactly the point.</p>
+            </div>
+        </section>
+
+        <!-- ════════════════════════════════════════
+             SECTION 5: THE INVITATION
+             ════════════════════════════════════════ -->
         <section class="invitation">
             <div class="invitation-inner">
-                <h2>Want to follow along?</h2>
-                <p class="invitation-sub">We share originals as they develop. If you're curious about what we're building next, stay connected.</p>
-                <a href="https://solanki.co/connect.html?from=studios-originals" class="btn-primary-dark">Stay Connected</a>
+                <h2>Want to collaborate on something original?</h2>
+                <p class="invitation-sub">We're always open to unexpected partnerships, co-productions and creative experiments. If you have an idea that doesn't fit anywhere else — it probably fits here.</p>
+                <a href="https://solanki.co/connect.html?from=studios-originals" class="btn-primary-dark">Let's Talk</a>
             </div>
         </section>
 
     </main>
 
+    <!-- ── Footer ── -->
     <footer>
         <div class="footer-inner">
             <a href="https://solanki.co/studios.html" class="footer-back">&larr; Back to Studios</a>
