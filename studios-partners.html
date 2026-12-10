@@ -390,6 +390,16 @@
             .header-right { display: none; }
             .hamburger-lines { width: 22px; }
         }
+        
+        /* Responsive section padding to match header */
+        @media (min-width: 768px) {
+            .hero { padding-left: 40px; padding-right: 40px; }
+            section:not(.hero) { padding-left: 40px; padding-right: 40px; }
+        }
+        @media (min-width: 1024px) {
+            .hero { padding-left: 60px; padding-right: 60px; }
+            section:not(.hero) { padding-left: 60px; padding-right: 60px; }
+        }
         </style>
 </head>
 <body>
