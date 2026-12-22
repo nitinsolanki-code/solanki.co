@@ -441,26 +441,30 @@
 
         <section class="form-section">
             <div class="form-container fade-in">
-                <form id="inquiryForm">
+                <form id="inquiryForm" action="https://formspree.io/f/mdaljpbe" method="POST">
+                    <input type="hidden" name="_source" value="solanki.co">
+                    <input type="hidden" name="_brand" value="Mora Sol Studios">
+                    <input type="hidden" name="_subject" value="Mora Sol Studios inquiry from solanki.co">
+                    <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
                     <div class="form-group">
                         <label class="form-label">Name *</label>
-                        <input type="text" class="form-input" required>
+                        <input type="text" class="form-input" name="name" required>
                     </div>
                     <div class="form-group">
                         <label class="form-label">Email *</label>
-                        <input type="email" class="form-input" required>
+                        <input type="email" class="form-input" name="email" required>
                     </div>
                     <div class="form-group">
                         <label class="form-label">Phone</label>
-                        <input type="tel" class="form-input">
+                        <input type="tel" class="form-input" name="phone">
                     </div>
                     <div class="form-group">
                         <label class="form-label">Brand / Organization</label>
-                        <input type="text" class="form-input">
+                        <input type="text" class="form-input" name="organization">
                     </div>
                     <div class="form-group">
                         <label class="form-label">Partnership Type</label>
-                        <select class="form-select">
+                        <select class="form-select" name="partnership_type">
                             <option value="">Select...</option>
                             <option>Branded Content</option>
                             <option>Event Collaboration</option>
@@ -471,11 +475,11 @@
                     </div>
                     <div class="form-group">
                         <label class="form-label">Tell Us About Your Brand</label>
-                        <textarea class="form-textarea" placeholder="What does your brand stand for? What story do you want to tell?"></textarea>
+                        <textarea class="form-textarea" name="message" placeholder="What does your brand stand for? What story do you want to tell?"></textarea>
                     </div>
                     <div class="form-group">
                         <label class="form-label">Timeline</label>
-                        <select class="form-select">
+                        <select class="form-select" name="timeline">
                             <option value="">Select...</option>
                             <option>Immediate</option>
                             <option>1-3 Months</option>
@@ -485,7 +489,7 @@
                     </div>
                     <div class="form-group">
                         <label class="form-label">Budget Range</label>
-                        <select class="form-select">
+                        <select class="form-select" name="budget_range">
                             <option value="">Select...</option>
                             <option>Under $10K</option>
                             <option>$10K – $25K</option>
@@ -496,7 +500,7 @@
                     </div>
                     <div class="form-group">
                         <label class="form-label">How Did You Hear About Us</label>
-                        <select class="form-select">
+                        <select class="form-select" name="referral_source">
                             <option value="">Select...</option>
                             <option>Referral</option>
                             <option>Social Media</option>
@@ -592,9 +596,16 @@
         if (form) {
             form.addEventListener('submit', function(e) {
                 e.preventDefault();
-                formContainer.style.display = 'none';
-                confirmation.classList.add('show');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                var btn = form.querySelector('.form-submit');
+                btn.disabled = true; btn.textContent = 'Sending...';
+                var data = new FormData(form);
+                data.append('_submission_id', crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36));
+                fetch(form.action, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
+                .then(function(r) {
+                    if (r.ok) { formContainer.style.display = 'none'; confirmation.classList.add('show'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+                    else { btn.disabled = false; btn.textContent = 'Submit Inquiry'; alert('There was a problem sending your inquiry. Please email nitin@solanki.co directly.'); }
+                })
+                .catch(function() { btn.disabled = false; btn.textContent = 'Submit Inquiry'; alert('There was a problem sending your inquiry. Please email nitin@solanki.co directly.'); });
             });
         }
     </script>

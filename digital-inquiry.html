@@ -441,26 +441,30 @@
 
         <section class="form-section">
             <div class="form-container fade-in">
-                <form id="inquiryForm">
+                <form id="inquiryForm" action="https://formspree.io/f/mdaljpbe" method="POST">
+                    <input type="hidden" name="_source" value="solanki.co">
+                    <input type="hidden" name="_brand" value="Mora Sol Digital">
+                    <input type="hidden" name="_subject" value="Mora Sol Digital inquiry from solanki.co">
+                    <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
                     <div class="form-group">
                         <label class="form-label">Name *</label>
-                        <input type="text" class="form-input" required>
+                        <input type="text" class="form-input" name="name" required>
                     </div>
                     <div class="form-group">
                         <label class="form-label">Email *</label>
-                        <input type="email" class="form-input" required>
+                        <input type="email" class="form-input" name="email" required>
                     </div>
                     <div class="form-group">
                         <label class="form-label">Phone</label>
-                        <input type="tel" class="form-input">
+                        <input type="tel" class="form-input" name="phone">
                     </div>
                     <div class="form-group">
                         <label class="form-label">Company / Organization</label>
-                        <input type="text" class="form-input">
+                        <input type="text" class="form-input" name="organization">
                     </div>
                     <div class="form-group">
                         <label class="form-label">Capability Area</label>
-                        <select class="form-select">
+                        <select class="form-select" name="capability_area">
                             <option value="">Select...</option>
                             <option>AI Agents & Automation</option>
                             <option>CRM & RevOps</option>
@@ -472,11 +476,11 @@
                     </div>
                     <div class="form-group">
                         <label class="form-label">Current Tools</label>
-                        <input type="text" class="form-input" placeholder="What tools are you currently using?">
+                        <input type="text" class="form-input" placeholder="What tools are you currently using?" name="current_tools">
                     </div>
                     <div class="form-group">
                         <label class="form-label">Team Size</label>
-                        <select class="form-select">
+                        <select class="form-select" name="team_size">
                             <option value="">Select...</option>
                             <option>1-5</option>
                             <option>6-15</option>
@@ -486,11 +490,11 @@
                     </div>
                     <div class="form-group">
                         <label class="form-label">Describe the Problem</label>
-                        <textarea class="form-textarea" placeholder="What manual work is consuming your team? What would success look like?"></textarea>
+                        <textarea class="form-textarea" name="message" placeholder="What manual work is consuming your team? What would success look like?"></textarea>
                     </div>
                     <div class="form-group">
                         <label class="form-label">How Did You Hear About Us</label>
-                        <select class="form-select">
+                        <select class="form-select" name="referral_source">
                             <option value="">Select...</option>
                             <option>Referral</option>
                             <option>LinkedIn</option>
@@ -586,9 +590,16 @@
         if (form) {
             form.addEventListener('submit', function(e) {
                 e.preventDefault();
-                formContainer.style.display = 'none';
-                confirmation.classList.add('show');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                var btn = form.querySelector('.form-submit');
+                btn.disabled = true; btn.textContent = 'Sending...';
+                var data = new FormData(form);
+                data.append('_submission_id', crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36));
+                fetch(form.action, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
+                .then(function(r) {
+                    if (r.ok) { formContainer.style.display = 'none'; confirmation.classList.add('show'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+                    else { btn.disabled = false; btn.textContent = 'Submit Inquiry'; alert('There was a problem sending your inquiry. Please email nitin@solanki.co directly.'); }
+                })
+                .catch(function() { btn.disabled = false; btn.textContent = 'Submit Inquiry'; alert('There was a problem sending your inquiry. Please email nitin@solanki.co directly.'); });
             });
         }
     </script>
